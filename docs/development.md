@@ -45,7 +45,7 @@ only selected public metadata through `src/config/brand.ts`, never the setup fil
 | `app.slug`, `app.scheme`                                | EAS project slug and base deep-link scheme                               |
 | `app.version`                                           | Store-visible version and app-version OTA runtime                        |
 | `app.android.package`, `app.ios.bundleIdentifier`       | Base production native identities                                        |
-| `app.android.versionCode`, `app.ios.buildNumber`        | Locally managed build numbers; increase before store uploads             |
+| `app.android.versionCode`, `app.ios.buildNumber`        | Native build numbers for local binaries                                  |
 | `app.icon`, `app.ios.icon`, `app.android`, `app.splash` | Home-screen icons and splash assets/colors                               |
 | `app.presentation`                                      | Default palette, launch mode, registered heading font and launch artwork |
 | `app.eas.owner`, `app.eas.projectId`                    | Your EAS account and project UUID; slug must match that project          |
@@ -70,12 +70,9 @@ Keep OAuth client secrets, FCM service-account private keys and signing password
 outside app configuration. Authentication needs a reachable API and matching
 Google Cloud registrations; see [authentication setup](auth-forms.md).
 
-For a cloned starter's EAS build, fill `app.eas` with your project details.
-An empty project ID works locally; production requires an ID. EAS uses local
-version numbers and does not increment them. For an existing app, choose build
-numbers above the latest uploaded Android/iOS builds, including previous EAS
-remote counters. `package.json` version is npm metadata and does not control
-native app versions. See [build profiles](eas-development-builds.md).
+This checkout uses the Maps EAS project in `app.eas`. EAS tracks native build
+numbers remotely and increments them for production builds. `package.json`
+version is npm metadata. See [build profiles](eas-development-builds.md).
 
 For a different product, change the file's name, slug, scheme, native IDs and
 assets. The app section defines production identity; development and preview

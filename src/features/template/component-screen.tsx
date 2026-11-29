@@ -65,6 +65,7 @@ import { OnboardingExamples } from './onboarding-examples';
 import { DropdownMenuExample, PopoverExample } from './overlay-examples';
 import type { PhotoLayout } from './photo-examples';
 import { SliderExamples } from './slider-examples';
+import { SwipeableListItemExample } from './swipeable-list-item-example';
 import { TableExamples } from './table-examples';
 import { TextInputExamples } from './text-input-examples';
 
@@ -91,6 +92,9 @@ function ComponentPage({ id }: Readonly<{ id: ComponentId }>) {
   const title = t(`componentCatalog.names.${id}`);
 
   if (id === 'google-map') return <GoogleMapExample title={title} />;
+  if (id === 'swipeable-list-item') {
+    return <SwipeableListItemExample title={title} onBack={goBack} />;
+  }
 
   if (id === 'auth') {
     return (
@@ -538,6 +542,7 @@ function ComponentExample({ id, title }: Readonly<{ id: ComponentId; title: stri
       case 'field-group':
       case 'google-map':
       case 'list':
+      case 'swipeable-list-item':
         return null;
     }
   }
@@ -547,7 +552,15 @@ function ComponentExample({ id, title }: Readonly<{ id: ComponentId; title: stri
       <PageScreen
         title={title}
         description={t(`componentCatalog.descriptions.${id}`)}
-        onRefresh={id === 'refreshable-scroll-view' ? async () => countAction() : undefined}
+        onRefresh={
+          id === 'refreshable-scroll-view'
+            ? async () => {
+                // Simulate refresh work so the native indicator is visible in the preview.
+                await new Promise<void>((resolve) => setTimeout(resolve, 800));
+                countAction();
+              }
+            : undefined
+        }
       >
         <PageSection
           alignment={

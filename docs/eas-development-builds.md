@@ -26,14 +26,12 @@ for platform credentials.
 | `development`        | Android debug APK or iOS Simulator development client  |
 | `development-device` | Development client for physical iOS devices            |
 | `preview`            | Internal release APK / signed iOS internal build       |
-| `production`         | Store binaries with locally configured version numbers |
+| `production`         | Store binaries with auto-incremented EAS build numbers |
 
 Installed names combine `app.name` and the selected variant's `nameSuffix` in
-`config/app.js`: `Expo Template Dev`, `Expo Template Preview`, or `Expo Template`.
-Install a new native build to apply a name change. EAS uses the local version
-source without auto-increment: increase `app.android.versionCode` and
-`app.ios.buildNumber` yourself before a new store upload. For an existing app,
-use numbers above the latest uploaded builds, including previous remote EAS versions.
+`config/app.js`. Install a new native build to apply a name change. EAS retains
+the Maps project's remote build counters and increments them for production.
+`app.version` supplies the store-visible version and Expo Update runtime.
 
 ```sh
 npx eas-cli@latest build --platform ios --profile development

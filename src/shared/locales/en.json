@@ -874,6 +874,14 @@
     "noComponents": "No components found."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Item {{number}}",
+      "archive": "Archive",
+      "delete": "Delete",
+      "archived": "Item archived.",
+      "deleted": "Item deleted.",
+      "reset": "Reset list"
+    },
     "browseCategories": "Explore native UI components and app flows. Choose a category to learn what each component does and try its examples.",
     "categoryCount": "Components: {{count}}",
     "categoryDescriptions": {
@@ -907,6 +915,7 @@
       "page": "A page gives screen content a consistent frame, header and spacing. Explore this title, text and placeholder layout.",
       "list": "A list presents rows in a native scrolling container. Browse the sample components and tap a row to open one.",
       "list-item": "A list item combines a title, supporting text and an icon in one tappable row. Tap it to update the counter.",
+      "swipeable-list-item": "Swipe a row, then tap its action to archive or delete the item.",
       "table": "Tables compare structured data across rows and columns. Search, select, sort and update sample payments or open their details.",
       "collapsible": "A disclosure reveals or hides related content. Expand this example to edit a field, then close and reopen it.",
       "refreshable-scroll-view": "Pull to refresh lets people request fresh content. Pull down in this example to update the action count.",
@@ -1220,6 +1229,7 @@
       "page": "Page",
       "list": "List",
       "list-item": "List item",
+      "swipeable-list-item": "Swipeable list item",
       "table": "Table",
       "collapsible": "Collapsible",
       "refreshable-scroll-view": "Pull to refresh",

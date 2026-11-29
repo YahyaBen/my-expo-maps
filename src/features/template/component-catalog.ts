@@ -28,7 +28,15 @@ export const componentCategories = [
   {
     id: 'data',
     icon: { ios: 'list.bullet', android: 'list' },
-    components: ['charts', 'list', 'list-item', 'table', 'collapsible', 'refreshable-scroll-view'],
+    components: [
+      'charts',
+      'list',
+      'list-item',
+      'swipeable-list-item',
+      'table',
+      'collapsible',
+      'refreshable-scroll-view',
+    ],
   },
   {
     id: 'media',
@@ -87,6 +95,7 @@ const icons: Partial<Record<ComponentId, IconName>> = {
   'text-input': { ios: 'pencil', android: 'edit' },
   icon: { ios: 'star', android: 'star' },
   list: { ios: 'list.bullet', android: 'list' },
+  'swipeable-list-item': { ios: 'list.bullet', android: 'list' },
   'dropdown-menu': { ios: 'list.bullet.rectangle', android: 'menu' },
   table: { ios: 'tablecells', android: 'table_chart' },
   charts: { ios: 'chart.xyaxis.line', android: 'show_chart' },

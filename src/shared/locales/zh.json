@@ -872,6 +872,14 @@
     "noComponents": "未找到组件。"
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "项目 {{number}}",
+      "archive": "归档",
+      "delete": "删除",
+      "archived": "项目已归档。",
+      "deleted": "项目已删除。",
+      "reset": "重置列表"
+    },
     "browseCategories": "探索原生界面组件和应用流程。选择一个类别，了解各个组件的用途并试用示例。",
     "categoryCount": "组件数：{{count}}",
     "categoryDescriptions": {
@@ -905,6 +913,7 @@
       "page": "页面为内容提供一致的框架、页头和间距。探索此标题、文本和占位元素布局。",
       "list": "列表在原生滚动容器中呈现各行。浏览示例组件，点按某行即可打开。",
       "list-item": "列表项将标题、辅助文本和图标组合在一个可点按的行中。点按以更新计数。",
+      "swipeable-list-item": "滑动列表项，然后轻点显示的操作以归档或删除该项。",
       "table": "表格按行列比较结构化数据。搜索、选择、排序和更新示例付款，或打开其详情。",
       "collapsible": "折叠区显示或隐藏相关内容。展开此示例以编辑输入框，再关闭并重新打开。",
       "refreshable-scroll-view": "下拉刷新让用户请求最新内容。在此示例中下拉以更新操作计数。",
@@ -1218,6 +1227,7 @@
       "page": "页面",
       "list": "列表",
       "list-item": "列表项",
+      "swipeable-list-item": "可滑动列表项",
       "table": "表格",
       "collapsible": "折叠区",
       "refreshable-scroll-view": "下拉刷新",

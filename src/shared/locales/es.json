@@ -872,6 +872,14 @@
     "noComponents": "No se encontraron componentes."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Elemento {{number}}",
+      "archive": "Archivar",
+      "delete": "Eliminar",
+      "archived": "Elemento archivado.",
+      "deleted": "Elemento eliminado.",
+      "reset": "Restablecer lista"
+    },
     "browseCategories": "Explora componentes de interfaz nativa y flujos de la app. Elige una categoría para saber qué hace cada componente y probar sus ejemplos.",
     "categoryCount": "Componentes: {{count}}",
     "categoryDescriptions": {
@@ -905,6 +913,7 @@
       "page": "Una página da al contenido un marco, un encabezado y un espaciado coherentes. Explora este diseño con título, texto y marcadores.",
       "list": "Una lista presenta filas en un contenedor nativo desplazable. Explora los componentes de ejemplo y toca una fila para abrir uno.",
       "list-item": "Un elemento de lista combina título, texto de apoyo e icono en una fila que se puede tocar. Tócala para actualizar el contador.",
+      "swipeable-list-item": "Desliza una fila y toca la acción que aparece para archivar o eliminar el elemento.",
       "table": "Las tablas comparan datos estructurados por filas y columnas. Busca, selecciona, ordena y actualiza pagos de ejemplo o abre sus detalles.",
       "collapsible": "Una sección desplegable muestra u oculta contenido relacionado. Despliega este ejemplo para editar un campo, ciérralo y vuelve a abrirlo.",
       "refreshable-scroll-view": "La actualización al deslizar permite solicitar contenido nuevo. Desliza hacia abajo en este ejemplo para actualizar el contador de acciones.",
@@ -1218,6 +1227,7 @@
       "page": "Página",
       "list": "Lista",
       "list-item": "Elemento de lista",
+      "swipeable-list-item": "Elemento de lista deslizable",
       "table": "Tabla",
       "collapsible": "Sección desplegable",
       "refreshable-scroll-view": "Actualizar al deslizar",

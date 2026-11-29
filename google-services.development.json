@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "1075754407021",
-    "project_id": "expo-template-dev-hyrkul",
-    "storage_bucket": "expo-template-dev-hyrkul.firebasestorage.app"
+    "project_number": "23574938129",
+    "project_id": "expo-g-maps-dev",
+    "storage_bucket": "expo-g-maps-dev.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1075754407021:android:4600e95c1235abea091b64",
+        "mobilesdk_app_id": "1:23574938129:android:048cc0853c6c1348d7a7b0",
         "android_client_info": {
-          "package_name": "com.hyrkul.mobiletemplate.dev"
+          "package_name": "com.hyrkul.mapscarburantfr.dev"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCivnxWfpK48SAteZG1nTna4SF33eZ-_rQ"
+          "current_key": "AIzaSyD5bIGiB6Y28pVQCCvicDDnqBqmhbOoZGs"
         }
       ],
       "services": {

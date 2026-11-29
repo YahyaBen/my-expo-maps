@@ -876,6 +876,14 @@
     "noComponents": "Aucun composant trouvé."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Élément {{number}}",
+      "archive": "Archiver",
+      "delete": "Supprimer",
+      "archived": "Élément archivé.",
+      "deleted": "Élément supprimé.",
+      "reset": "Réinitialiser la liste"
+    },
     "browseCategories": "Explorez les composants natifs et les parcours de l’app. Choisissez une catégorie pour comprendre le rôle de chaque composant et essayer ses exemples.",
     "categoryCount": "Composants : {{count}}",
     "categoryDescriptions": {
@@ -909,6 +917,7 @@
       "page": "Une page fournit un cadre, un en-tête et des espacements cohérents. Explorez cette composition de titre, texte et espace réservé.",
       "list": "Une liste présente des lignes dans un conteneur à défilement natif. Parcourez les composants et touchez une ligne pour l’ouvrir.",
       "list-item": "Une ligne de liste réunit titre, texte secondaire et icône dans une zone interactive. Touchez-la pour incrémenter le compteur.",
+      "swipeable-list-item": "Balayez une ligne, puis touchez l’action affichée pour archiver ou supprimer l’élément.",
       "table": "Les tableaux comparent des données en lignes et colonnes. Recherchez, sélectionnez, triez et modifiez des paiements fictifs ou ouvrez leurs détails.",
       "collapsible": "Un volet repliable affiche ou masque du contenu associé. Dépliez cet exemple pour modifier un champ, puis refermez-le et rouvrez-le.",
       "refreshable-scroll-view": "Le geste d’actualisation demande du contenu à jour. Tirez vers le bas dans cet exemple pour incrémenter le compteur.",
@@ -1222,6 +1231,7 @@
       "page": "Page",
       "list": "Liste",
       "list-item": "Élément de liste",
+      "swipeable-list-item": "Élément de liste à balayer",
       "table": "Tableau",
       "collapsible": "Section dépliable",
       "refreshable-scroll-view": "Actualisation par glissement",

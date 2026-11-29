@@ -42,6 +42,14 @@ authorized credential holder. If the key or credential file is unavailable,
 report the signing blocker. A Play release requires the registered upload key.
 [Expo Android release signing](https://docs.expo.dev/guides/local-app-production/#create-an-upload-key)
 
+This checkout's ignored `credentials.json` points to the existing Maps upload
+keystore. The local build command reads both files by default. Pick a new output
+filename for each run.
+
+```powershell
+npm run build:android:local -- --output "dist\app-release.aab"
+```
+
 For a new app without an existing upload key, create one from a private directory.
 `keytool` prompts for the password.
 
@@ -64,8 +72,8 @@ If the keystore and key share a password, use that value in both password fields
 
 ## Build and verify
 
-Replace the example paths with the approved credential paths. Pick a new output
-filename under `dist/` for each run. The build refuses to overwrite a file.
+To use credentials from a private Markdown file, pass both paths explicitly.
+The build refuses to overwrite an output file.
 
 ```powershell
 npm run build:android:local -- --credentials "C:\private\keystore-credentials.md" `

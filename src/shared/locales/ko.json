@@ -881,6 +881,14 @@
     "noComponents": "컴포넌트가 없습니다."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "항목 {{number}}",
+      "archive": "보관",
+      "delete": "삭제",
+      "archived": "항목을 보관했습니다.",
+      "deleted": "항목을 삭제했습니다.",
+      "reset": "목록 초기화"
+    },
     "browseCategories": "네이티브 UI와 앱 흐름을 살펴보세요. 카테고리를 선택해 각 컴포넌트의 역할과 예제를 확인할 수 있습니다.",
     "categoryCount": "컴포넌트 수: {{count}}",
     "categoryDescriptions": {
@@ -914,6 +922,7 @@
       "page": "페이지는 일관된 프레임, 헤더, 간격을 제공합니다. 제목, 텍스트, 자리표시자를 살펴보세요.",
       "list": "목록은 네이티브 스크롤 행을 표시합니다. 예제를 탐색하고 행을 눌러 여세요.",
       "list-item": "목록 항목은 제목, 보조 문구, 아이콘을 누를 수 있는 행으로 묶습니다. 눌러 카운터를 바꾸세요.",
+      "swipeable-list-item": "행을 민 다음 표시된 동작을 탭해 항목을 보관하거나 삭제하세요.",
       "table": "표는 행과 열로 데이터를 비교합니다. 예제 결제를 검색·선택·정렬·수정하거나 상세를 여세요.",
       "collapsible": "펼침 영역은 관련 콘텐츠를 숨기거나 보여 줍니다. 입력 후 접었다 다시 여세요.",
       "refreshable-scroll-view": "당겨서 새로 고침은 최신 내용을 요청합니다. 아래로 당겨 작업 횟수를 갱신하세요.",
@@ -1231,6 +1240,7 @@
       "page": "페이지",
       "list": "목록",
       "list-item": "목록 항목",
+      "swipeable-list-item": "스와이프 가능한 목록 항목",
       "table": "표",
       "collapsible": "접이식 영역",
       "refreshable-scroll-view": "당겨서 새로 고침",

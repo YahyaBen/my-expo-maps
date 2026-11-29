@@ -881,6 +881,14 @@
     "noComponents": "Bileşen bulunamadı."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Öğe {{number}}",
+      "archive": "Arşivle",
+      "delete": "Sil",
+      "archived": "Öğe arşivlendi.",
+      "deleted": "Öğe silindi.",
+      "reset": "Listeyi sıfırla"
+    },
     "browseCategories": "Yerel arayüz bileşenlerini ve uygulama akışlarını keşfedin. Bileşenleri tanımak ve örnekleri denemek için kategori seçin.",
     "categoryCount": "Bileşen: {{count}}",
     "categoryDescriptions": {
@@ -914,6 +922,7 @@
       "page": "Sayfa tutarlı çerçeve, başlık ve boşluk sağlar. Başlık, metin ve yer tutucu düzenini keşfedin.",
       "list": "Liste, yerel kaydırma alanında satırlar sunar. Örnek bileşenleri gezin ve açmak için satıra dokunun.",
       "list-item": "Liste öğesi başlık, destek metni ve simgeyi dokunulabilir satırda toplar. Sayacı değiştirmek için dokunun.",
+      "swipeable-list-item": "Satırı kaydırın ve öğeyi arşivlemek veya silmek için görünen işleme dokunun.",
       "table": "Tablolar yapılandırılmış veriyi satır ve sütunlarla karşılaştırır. Örnek ödemeleri arayın, seçin, sıralayın, güncelleyin veya ayrıntıları açın.",
       "collapsible": "Açılır bölüm ilgili içeriği gösterir veya gizler. Açıp bir alanı düzenleyin, sonra kapatıp yeniden açın.",
       "refreshable-scroll-view": "Çekerek yenileme yeni içerik ister. İşlem sayısını güncellemek için aşağı çekin.",
@@ -1231,6 +1240,7 @@
       "page": "Sayfa",
       "list": "Liste",
       "list-item": "Liste öğesi",
+      "swipeable-list-item": "Kaydırılabilir liste öğesi",
       "table": "Tablo",
       "collapsible": "Daraltılabilir bölüm",
       "refreshable-scroll-view": "Çekerek yenileme",

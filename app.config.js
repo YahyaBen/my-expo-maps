@@ -1,8 +1,13 @@
 const { resolveBrand } = require('./config/brand');
 const assets = require('./config/brand-assets.json');
+const { build: buildProfiles } = require('./eas.json');
 
 module.exports = ({ config }) => {
   const { brand, variant, apiUrl, googleMaps, googleAuth, developmentPushTopic } = resolveBrand();
+  const updateChannel =
+    process.env.LOCAL_ANDROID_RELEASE === '1'
+      ? 'production'
+      : (buildProfiles[process.env.EAS_BUILD_PROFILE]?.channel ?? variant);
   const headingFont = assets.headingFonts[brand.presentation.headingFont];
   const androidGoogleMapsApiKey = googleMaps.androidApiKey || undefined;
   const iosGoogleMapsApiKey = googleMaps.iosApiKey || undefined;
@@ -21,14 +26,10 @@ module.exports = ({ config }) => {
     updates: {
       ...config.updates,
       url: brand.eas?.projectId ? `https://u.expo.dev/${brand.eas.projectId}` : undefined,
-      ...(process.env.LOCAL_ANDROID_RELEASE === '1'
-        ? {
-            requestHeaders: {
-              ...config.updates?.requestHeaders,
-              'expo-channel-name': 'production',
-            },
-          }
-        : {}),
+      requestHeaders: {
+        ...config.updates?.requestHeaders,
+        'expo-channel-name': updateChannel,
+      },
     },
     ios: {
       ...config.ios,

@@ -70,6 +70,7 @@ export * from './slider/slider';
 export * from './stacked-carousel/stacked-carousel';
 export { StepTransition } from './step-transition/step-transition';
 export * from './story-list/story-list';
+export * from './swipeable-list-item/swipeable-list-item';
 export * from './switch/switch';
 export * from './table/table';
 export * from './table/table-actions';

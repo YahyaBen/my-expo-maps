@@ -44,21 +44,46 @@ function advanceAndroidReleaseVersion(logDirectory) {
 }
 
 async function main() {
-  if (!values.credentials || !values.keystore || !values.output) {
-    throw new Error('Required options: --credentials <markdown> --keystore <jks> --output <aab>.');
+  if (!values.output) {
+    throw new Error('Required option: --output <aab>.');
   }
-  const credentials = fs.readFileSync(path.resolve(values.credentials), 'utf8');
-  function field(label) {
-    const prefix = `- ${label}:`;
-    const line = credentials.split(/\r?\n/).find((entry) => entry.trimStart().startsWith(prefix));
-    const value = line
-      ?.slice(line.indexOf(':') + 1)
-      .trim()
-      .replace(/^`(.*)`$/, '$1');
-    if (!value) throw new Error(`Missing credential field: ${label}.`);
-    return value;
+  const credentialsPath = path.resolve(
+    values.credentials ?? path.join(projectRoot, 'credentials.json'),
+  );
+  const credentials = fs.readFileSync(credentialsPath, 'utf8');
+  let signing;
+  if (path.extname(credentialsPath).toLowerCase() === '.json') {
+    try {
+      signing = JSON.parse(credentials).android?.keystore;
+    } catch {
+      throw new Error('Android credentials file must contain valid JSON.');
+    }
+    for (const key of ['keystorePath', 'keystorePassword', 'keyAlias', 'keyPassword']) {
+      if (typeof signing?.[key] !== 'string' || !signing[key]) {
+        throw new Error(`Missing Android credential field: ${key}.`);
+      }
+    }
+  } else {
+    if (!values.keystore) throw new Error('Markdown credentials require --keystore <jks>.');
+    function field(label) {
+      const prefix = `- ${label}:`;
+      const line = credentials.split(/\r?\n/).find((entry) => entry.trimStart().startsWith(prefix));
+      const value = line
+        ?.slice(line.indexOf(':') + 1)
+        .trim()
+        .replace(/^`(.*)`$/, '$1');
+      if (!value) throw new Error(`Missing credential field: ${label}.`);
+      return value;
+    }
+    signing = {
+      keystorePassword: field('Android upload keystore password'),
+      keyAlias: field('Android key alias'),
+      keyPassword: field('Android key password'),
+    };
   }
-  const keystore = path.resolve(values.keystore);
+  const keystore = values.keystore
+    ? path.resolve(values.keystore)
+    : path.resolve(projectRoot, signing.keystorePath);
   if (!fs.statSync(keystore).isFile()) throw new Error('Keystore is not a file.');
   const output = path.resolve(values.output);
   if (path.extname(output) !== '.aab') throw new Error('Output must be an .aab file.');
@@ -76,9 +101,9 @@ async function main() {
     NODE_ENV: 'production',
     LOCAL_ANDROID_RELEASE: '1',
     LOCAL_ANDROID_KEYSTORE_PATH: keystore,
-    LOCAL_ANDROID_KEYSTORE_PASSWORD: field('Android upload keystore password'),
-    LOCAL_ANDROID_KEY_ALIAS: field('Android key alias'),
-    LOCAL_ANDROID_KEY_PASSWORD: field('Android key password'),
+    LOCAL_ANDROID_KEYSTORE_PASSWORD: signing.keystorePassword,
+    LOCAL_ANDROID_KEY_ALIAS: signing.keyAlias,
+    LOCAL_ANDROID_KEY_PASSWORD: signing.keyPassword,
   };
   const javaHome = env.JAVA_HOME;
   if (!javaHome) throw new Error('Set JAVA_HOME to the installed Android-compatible JDK.');

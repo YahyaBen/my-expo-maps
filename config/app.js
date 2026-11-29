@@ -13,8 +13,7 @@ function launcherIcon(name, appearance) {
   };
 }
 
-const expoDarkIcon = launcherIcon('expo', 'dark');
-const expoLightIcon = launcherIcon('expo', 'light');
+const mapsIcon = './assets/AppIcon-Dark.icon/Assets/icon.png';
 
 module.exports = {
   // Default for local commands. APP_VARIANT / EAS build profiles can override it.
@@ -23,20 +22,28 @@ module.exports = {
   app: {
     // Internal brand ID, home-screen name, Expo project slug and deep-link scheme.
     id: 'template',
-    name: 'Expo Template',
-    description: 'Native iOS and Android application template.',
-    slug: 'expo-mobile-template',
-    scheme: 'expomobiletemplate',
+    name: 'Maps Carburant FR',
+    description: 'Maps Carburant FR',
+    slug: 'expo-maps-template',
+    scheme: 'mapscarburantfr',
 
     // Store-visible version. Increase for incompatible native changes (OTA policy).
     version: '1.0.17',
 
     // Default and alternate home-screen icons.
-    icon: expoDarkIcon.image,
+    icon: mapsIcon,
     // Keep existing native aliases so launcher selections survive a binary update.
     alternateIcons: {
-      light: expoLightIcon,
-      red: launcherIcon('react', 'light'),
+      light: {
+        image: './assets/AppIcon-Light.icon/Assets/icon.png',
+        foregroundImage: './assets/adaptive-foreground-light.png',
+        backgroundColor: '#FFFFFF',
+      },
+      red: {
+        image: './assets/AppIcon-Red.icon/Assets/icon.png',
+        foregroundImage: './assets/adaptive-foreground-red.png',
+        backgroundColor: '#2B0A12',
+      },
       dark: launcherIcon('react', 'dark'),
       yellow: launcherIcon('javascript', 'light'),
       green: launcherIcon('javascript', 'dark'),
@@ -49,27 +56,27 @@ module.exports = {
     },
     ios: {
       // Production ID; variant identitySuffix is appended automatically.
-      bundleIdentifier: 'com.hyrkul.mobiletemplate',
+      bundleIdentifier: 'com.hyrkul.mapscarburantfr',
+      icon: './assets/AppIcon-Dark.icon',
       buildNumber: '2', // iOS CFBundleVersion; increase before another store upload.
     },
     android: {
       // Production ID; Firebase JSON must match the final package including suffix.
-      package: 'com.hyrkul.mobiletemplate',
+      package: 'com.hyrkul.mapscarburantfr',
       versionCode: 24, // Android build number; increase before another Play upload.
       adaptiveIcon: {
-        foregroundImage: expoDarkIcon.foregroundImage,
-        backgroundColor: expoDarkIcon.backgroundColor,
+        foregroundImage: './assets/adaptive-foreground-dark.png',
+        backgroundColor: '#0B1220',
       },
     },
     splash: {
-      image: expoLightIcon.foregroundImage,
-      backgroundColor: expoLightIcon.backgroundColor,
-      darkImage: expoDarkIcon.foregroundImage,
-      darkBackgroundColor: expoDarkIcon.backgroundColor,
+      image: mapsIcon,
+      backgroundColor: '#FFFFFF',
+      darkBackgroundColor: '#0A0A0A',
     },
     eas: {
       owner: 'hyrkul', // Expo account / organization; optional.
-      projectId: 'c8cca991-ec77-476f-b759-3ea8bd075309', // Your EAS UUID; '' for local only.
+      projectId: '78e612d4-0ae1-44e3-a540-a7bf075b5fd0', // Your EAS UUID; '' for local only.
     },
   },
 
