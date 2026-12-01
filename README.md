@@ -1,17 +1,17 @@
-# Maps Carburant FR
+# Expo white-label template
 
-iOS and Android app using Expo SDK 58, Expo Router and native Expo UI.
-The starting page is a full-screen Google Map with street/satellite selection,
-a current-location action and access to Settings. The template pages and dock
-have been removed. Shared components and optional service/workflow helpers remain
-available for future features.
+iOS and Android starter using Expo SDK 58, Expo Router and native Expo UI.
+The app opens Discover with its native Home, Components and Settings tabs.
+Components → App flows lists Login and Register as optional full-screen examples
+with email/password and Google options. Browsing the template requires no account.
+See [authentication setup](docs/auth-forms.md) for the API contract and Google credentials.
 
 Keep it simple. Native performance is a primary requirement: load only what the
 active feature needs, preserve idle/motion guards and measure before optimizing.
 
 ## Clone and run
 
-Use Node 22.18+, 24.3+ or 26+ and npm with the committed `package-lock.json`.
+Use Node 22.18+, 24.3+ or 26+ and the [npm version used by EAS](docs/development.md#sdk-and-native-verification-baseline).
 
 ```sh
 npm ci
@@ -19,15 +19,15 @@ npm start
 ```
 
 Install a matching development build first; Expo Go does not contain all the native
-modules. Configure a Google Maps key for each target platform before building;
-see [Google Maps setup](docs/development.md#google-maps-home-screen).
-Map tiles require network access. No application backend is needed.
+modules. Browse examples through the Components tab and Home tab.
+Component examples and demo artwork work offline. Authentication requires a reachable
+API; Google also requires OAuth credentials and a matching native build.
 
 ```sh
 npm run check              # Typecheck, lint and formatting
 ```
 
-Keep `testID` props on components and interactive controls. This template has no
+Keep `testID` props on components and interactive examples. This template has no
 test runner or test suites.
 
 Edit theme colors directly in [ux.ts](src/constants/themes/ux.ts), component color
@@ -36,17 +36,32 @@ roles in [tokens.ts](src/constants/themes/tokens.ts), spacing/radii in
 [design.ts](src/constants/themes/design.ts). See
 [theme values](docs/appearance-themes.md#theme-values) for ownership and previewing.
 
-## Build with EAS
+## Configure your new app
 
-The app's EAS owner, project UUID, native IDs and assets live in
-[config/brands/template.json](config/brands/template.json). Verify its identity
-matches the selected EAS project before building. A blank project ID is supported
-only for local development. The internal brand selector remains `template`.
+Edit [config/app.js](config/app.js). This is the single setup file for the app's
+name, description, slug, deep-link scheme, Android/iOS identifiers, version,
+Android version code, iOS build number, icons, splash, presentation and EAS project.
+It also describes development, preview and production and gives each variant its
+own API URL, Firebase JSON path, Google Maps keys and Google sign-in client IDs.
 
-Production uses `com.hyrkul.mapscarburantfr`; development uses
-`com.hyrkul.mapscarburantfr.dev`, and preview uses
-`com.hyrkul.mapscarburantfr.preview` on both platforms. Existing themes, languages
-and shared UI remain available.
+Replace `google-services.development.json` and `google-services.json` with the
+Android app files downloaded from your development and production Firebase projects.
+Their package names must match the resolved IDs in `config/app.js`. Preview can
+use its own file; leaving its path empty disables Android push for preview.
+Keep FCM service-account private keys in EAS credentials, outside app configuration.
+
+EAS reads version numbers from this file. Increase `app.android.versionCode` and
+`app.ios.buildNumber` before another store upload; set them above previously
+uploaded builds, including any versions formerly managed remotely by EAS.
+The npm package version in `package.json` is package metadata, not the app version.
+See [configuration details](docs/development.md#brand-and-environment-configuration).
+
+## Build your clone with EAS
+
+Set `app.eas.owner` and `app.eas.projectId` in
+[config/app.js](config/app.js) to your EAS account and project UUID.
+Set `app.slug` to match that EAS project.
+You can clear the ID for local development without linking an EAS project.
 
 ```sh
 npx eas-cli@latest login
@@ -64,11 +79,11 @@ Android push uses `expo-notifications` with variant-specific Google services fil
 see [Expo push setup](docs/eas-development-builds.md#expo-push-notifications) for
 credentials and testing. Remote iOS push setup is pending. A distinct store app
 needs unique native identifiers, branding and matching platform credentials.
-Identity changes live in the brand manifest; changing an EAS UUID cannot change
+Identity changes live in `config/app.js`; changing an EAS UUID cannot change
 an app's native identity.
 
 Animations, gestures, sheets, launch transitions and reduced-motion handling remain
-available through the shared UI. Check native push/Back,
+available through the shared UI and app component pages. Check native push/Back,
 themes, dark mode and RTL on both platforms. See [EAS setup](docs/eas-development-builds.md).
 
 ## Project guidance

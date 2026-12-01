@@ -1,7 +1,7 @@
 # App Settings and appearance
 
-The selected brand's `presentation.palette` seeds UX Template (`ux`, the
-template default) or System (`system`) in light and dark appearance. Settings
+The selected brand's `presentation.palette` seeds UX Template (`ux`, the template
+default), Bloom (`bloom`) or System (`system`) in light and dark appearance. Settings
 can override that default with a saved palette choice. System
 defines no app color overrides: Hosts leave their seed/tint unset, and native
 controls use SwiftUI or Material defaults. Explicit caller colors still apply.
@@ -13,7 +13,7 @@ System/Light/Dark appearance preference.
 Palette colors and semantic tokens
 stay in `src/constants/themes/`. Register new
 palettes in that registry and the config resolver's supported palette IDs, then
-select the ID in the brand manifest. See [brand setup](development.md#brand-and-environment-configuration).
+select the ID in `app.presentation` in `config/app.js`. See [brand setup](development.md#brand-and-environment-configuration).
 
 UX uses the [official shadcn/ui default Neutral theme](https://ui.shadcn.com/docs/theming#default-theme-css)
 in both appearances. The upstream OKLCH colors are converted to sRGB hex and
@@ -40,9 +40,9 @@ shadcn's semantic roles:
 Dark borders and input borders retain upstream white transparency (10% and 15%,
 rounded to 8-bit alpha). The existing app-only roles for disabled text, pressed
 actions, feedback containers, success, warning and info remain extensions.
-Normal and supporting text use separate colors; faint text is reserved for
-unavailable content. Configured splash backgrounds match the page background
-in each appearance; changing the native splash requires a new app build.
+Normal and supporting text use separate colors. Faint text is reserved for
+unavailable content. The native H splash uses UX Template backgrounds set in
+`config/app.js`. Changing the native splash or launcher icon requires a new native build.
 
 `useAppTheme` also exposes `design` for component owners. UX uses the default
 mobile type ramp and native geometry. Native lists, toggles, pickers, padding
@@ -70,19 +70,26 @@ Android uses the published `expo-blur` defaults for tint, intensity and reductio
 factor. iOS ultra-thin system materials retain their native color treatment. See the
 [page contract](../.agents/skills/template-skill-ui-page/references/page-guide.md) for the
 shared blur policy and capture-background requirements.
-Page titles use the configured font and theme foreground.
+Page titles and Home branding use the configured font and theme foreground.
 
-Use consuming app screens to inspect text, surfaces, spacing, buttons and field
+Use the app's component pages to inspect text, surfaces, spacing, buttons and field
 feedback. Native font scaling, RTL, rendered contrast and keyboard behavior require
 verification on matching iOS and Android builds.
 
-The map's Settings action opens system/light/dark appearance, Reduce Motion,
+Template's Settings tab offers system/light/dark appearance, Reduce Motion,
 language, device permissions, haptic feedback, device location and app version
 using the root's saved preferences; the app has no account screen.
 
-The tab dock, its auto-hide control and the App Icon page are removed. Returning
-from Settings preserves the map's camera and mode. Shared navigation components
-remain available for future features.
+**Settings > Appearance > Auto-hide tab bar** enables or disables the
+[Twitter-inspired dock](https://reactiive.io/demos/twitter-tab-bar). It is on by
+default and saved for the next launch. Swipe up on tab content to hide the dock,
+then down to reveal it; the behavior follows the finger rather than scroll
+momentum on Android. iOS 18+ follows native scrolling; earlier iOS keeps the dock
+visible. Settings, Reduce Motion, screen readers, an open keyboard and the
+component menu keep navigation visible. Tab changes and returning from another
+screen also restore it. Native scrolling and horizontal carousels retain their
+existing owners. Verify gesture coexistence and hide/reveal on iOS and Android;
+static checks do not establish native touch behavior.
 
 ## Theme values
 
@@ -90,6 +97,7 @@ Theme values are edited directly in TypeScript:
 
 | Owner                                          | Responsibility                                            |
 | ---------------------------------------------- | --------------------------------------------------------- |
+| [bloom.ts](../src/constants/themes/bloom.ts)   | Violet and mint semantic palettes for light and dark      |
 | [ux.ts](../src/constants/themes/ux.ts)         | Primitive colors and semantic light/dark palettes         |
 | [system.ts](../src/constants/themes/system.ts) | Empty light/dark overrides for native defaults            |
 | [tokens.ts](../src/constants/themes/tokens.ts) | Typed color contract and derived navigation/control roles |
@@ -102,8 +110,8 @@ a particular purpose. Derived component colors follow those semantic roles.
 Run npm run check after edits; there is no generation command or generated theme
 file to maintain.
 
-Inspect colors, typography, spacing, surfaces and control states in both
-appearances in the affected native screens. Check affected native
+Use **Components/Theme Tokens/Playground** to inspect colors, typography,
+spacing, surfaces and control states in both appearances. Check affected native
 screens with RTL and large text on iOS and Android. Font loading, language fallback,
 explicit overrides and native control behavior remain with their existing owners.
 
@@ -116,14 +124,11 @@ capability requests OS approval when needed. **Device settings** manages system
 grants; turning notifications off opens that same screen. Permission state
 refreshes automatically on return.
 
-The shared photo picker uses the system picker without full-library access.
-The template camera example is removed; permission controls remain available.
+Photos use the system picker without full-library access. The camera example
+captures still photos; microphone permission is available for video audio.
 Background location and exact-alarm access are unused. After the launch screen closes,
-the app checks notification permission and repeats the check after each return from
-the background. Missing permission is requested through the native system dialog
-when the OS allows another prompt. Granted or blocked permission shows no prompt;
-no custom reminder or automatic settings redirect is shown. Blocked permission can
-still be managed through the existing Settings controls.
+the app requests notification permission if no choice has been made yet. Previous
+grants or denials do not trigger another startup prompt or open device settings.
 Notification setup creates the Android channel before requesting permission. Android Settings displays the
 Expo push token after permission is granted, with selection/copy and retry.
 Sending through Expo needs matching platform credentials in EAS; see the
@@ -154,19 +159,42 @@ existing saved preference provider. System follows the device; explicit Light or
 Dark remains selected until the user chooses another option. Controls wait for
 appearance restoration before accepting changes.
 
-Choosing an appearance or palette uses a circular reveal inspired by the
-[Telegram theme-switch demo](https://reactiive.io/demos/telegram-theme-switch).
+Settings > Appearance > Theme transition offers the existing circular reveal,
+inspired by the [Telegram theme-switch demo](https://reactiive.io/demos/telegram-theme-switch),
+and Xbox intro. Xbox uses the supplied filled SVG over 850 ms. Its flat logo fade and hold
+follow the [2020 Series X startup reference](https://news.xbox.com/en-us/2020/05/07/xbox-20-20-inside-xbox-recap/),
+then the logo itself becomes the expanding mask revealing the live next theme.
+The artwork uses solid black or white.
+Xbox uses white behind a black mask when departing Light, and black behind
+a white mask when departing Dark. The root captures the resolved appearance at
+selection, so applying the destination theme keeps the interlude colors stable.
+Palette switches use that same source appearance. Both options share capture,
+motion preferences and cancellation behavior. Circular uses only the actual
+old/new app appearances and remains the default; the selected effect is
+saved for the next launch and applies to palette and color-mode switches.
+Saved Bloom transitions and other unsupported values fall back to Circular.
 The existing preference provider still saves the selection. Reduce Motion and
 live device appearance changes apply directly. Android's native Compose content
 is captured through `react-native-view-shot`; rebuild the development client after
 installing this native dependency. The shared Appearance component page exercises
 the same control as Settings.
 
-Settings > Appearance > Theme offers UX Template and System through the shared
+Discover keeps circular masks floating upward over the live page. They invert
+the colors beneath them while scrolling and buttons remain interactive. Each
+bubble recycles outside the viewport, and its period fits the shared motion
+clock's wrap so the field has no visible reset. Motion pauses while the page is
+hidden or unfocused, in the background, and with Reduce Motion enabled. Android
+versions below 10 use a faint tint because native view blending is unavailable.
+
+Settings > Appearance > Theme offers Bloom, UX Template and System through the shared
 [theme control](../src/components/ui/appearance/theme-control.tsx). Selection
 applies to the whole app immediately and is saved for the next launch. The
 System palette uses native colors; the separate System appearance option follows
 the device's light/dark setting.
+
+Bloom supplies colors for the Home clock and bottom-sheet banners, including the
+animated circular masks and banner icons. Settings offers the Bloom launcher
+icon alongside Light and Red.
 
 The Text component page follows the app appearance. Isolated theme compositions
 must use their own provider and pass an explicit scheme when re-entering native

@@ -1,5 +1,1 @@
-import { Redirect } from 'expo-router';
-
-export default function NotFound() {
-  return <Redirect href="/" />;
-}
+export { default } from '@/features/template/not-found-screen';

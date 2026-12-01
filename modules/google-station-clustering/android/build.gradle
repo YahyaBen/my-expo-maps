@@ -1,0 +1,17 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.googlestationclustering'
+version = '1.0.0'
+
+android {
+  namespace 'expo.modules.googlestationclustering'
+}
+
+dependencies {
+  implementation 'com.facebook.react:react-android'
+  implementation project(':react-native-maps')
+  implementation 'com.google.maps.android:android-maps-utils:3.10.0'
+}

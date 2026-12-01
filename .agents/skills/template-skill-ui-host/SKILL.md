@@ -1,6 +1,6 @@
 ---
 name: template-skill-ui-host
-description: Compose native groups with shared Host ownership; audit redundant boundaries while preserving sizing, appearance and live layout direction.
+description: Fix native Host boundaries, sizing, inherited scheme/tint and live layout direction; consolidate redundant Hosts.
 ---
 
 # UniversalHost
@@ -78,8 +78,8 @@ request centering in native layout.
   native tint. Keep brand color choices in theme tokens, outside Host branches.
 - Pass direction through the Host prop. Leave safe-area ownership to the page.
 
-Check intrinsic/bounded sizes, retained state, touch bounds and RTL in a
-consuming native screen.
+Check intrinsic/bounded sizes, retained state, touch bounds and RTL using the
+[Host example](../../../src/features/template/component-screen.tsx).
 
 ## Verification and performance claims
 

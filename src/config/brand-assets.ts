@@ -2,6 +2,7 @@ import { isLoaded, type FontSource } from 'expo-font';
 import { Platform } from 'react-native';
 import etLight from '@assets/animations/ET-light.lottie';
 import etDark from '@assets/animations/ET-dark.lottie';
+import hyrkul from '@assets/animations/hyrkul-reveal__yes.lottie';
 import assets from '../../config/brand-assets.json';
 import { getAppBrand, type AppBrand, type HeadingFontId, type LaunchArtworkId } from './brand';
 
@@ -12,8 +13,12 @@ const fontSources: Record<HeadingFontId, FontSource | undefined> = {
   urbanistBold: require('@assets/fonts/Urbanist-Bold.ttf'),
 };
 const artworkSources: Record<LaunchArtworkId, { light: number; dark?: number }> = {
+  hyrkul: { light: hyrkul },
   et: { light: etLight, dark: etDark },
-  templateIcon: { light: require('@assets/AppIcon-Dark.icon/Assets/icon.png') },
+  templateIcon: {
+    light: require('@assets/images/layers-logo-light.svg'),
+    dark: require('@assets/images/layers-logo-dark.svg'),
+  },
 };
 
 /** Stable build-time selection; the root loads only the selected font map. */
@@ -37,9 +42,11 @@ export function getBrandLaunchArtwork(
   colorScheme: 'light' | 'dark' = 'light',
 ) {
   const id = brand.presentation.launchArtwork;
+  const artwork = assets.launchArtworks[id];
   const sources = artworkSources[id];
   return {
-    type: assets.launchArtworks[id].type,
+    type: artwork.type,
+    loop: 'loop' in artwork ? artwork.loop : true,
     source: colorScheme === 'dark' ? (sources.dark ?? sources.light) : sources.light,
   };
 }

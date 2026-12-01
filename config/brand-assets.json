@@ -20,6 +20,11 @@
     }
   },
   "launchArtworks": {
+    "hyrkul": {
+      "type": "lottie",
+      "file": "./assets/animations/hyrkul-reveal__yes.lottie",
+      "loop": false
+    },
     "et": {
       "type": "lottie",
       "file": "./assets/animations/ET-light.lottie",
@@ -27,7 +32,8 @@
     },
     "templateIcon": {
       "type": "image",
-      "file": "./assets/AppIcon-Dark.icon/Assets/icon.png"
+      "file": "./assets/images/layers-logo-light.svg",
+      "darkFile": "./assets/images/layers-logo-dark.svg"
     }
   }
 }

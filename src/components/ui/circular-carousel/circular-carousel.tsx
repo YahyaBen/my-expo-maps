@@ -24,7 +24,15 @@ const scaleOutput = [0.5, 0.9, selectedScale, 0.9, 0.5] as const;
 const opacityOutput = [0.5, 1, 1, 1, 0.5] as const;
 
 export type CircularCarouselIconItem = { id: string; label: string; icon: IconName };
-export type CircularCarouselItem = PhotoItem | CircularCarouselIconItem;
+export type CircularCarouselItem =
+  | (PhotoItem & {
+      imageFrame?: {
+        backgroundColor: string;
+        /** Fraction of the circle diameter to leave on each side of the image. */
+        insetRatio: number;
+      };
+    })
+  | CircularCarouselIconItem;
 
 export type CircularCarouselProps<T extends CircularCarouselItem = PhotoItem> = {
   /** Unique, stable IDs; an empty list renders nothing. */
@@ -189,6 +197,14 @@ function PhotoCard({
   // Even at the selected scale, interactive circles fit their cell's touch frame.
   const baseDiameter = Math.max(1, width - spacing.lg);
   const diameter = onPress ? Math.min(baseDiameter, width / selectedScale) : baseDiameter;
+  const imageFrame = 'source' in item ? item.imageFrame : undefined;
+  const imageInset = (imageFrame?.insetRatio ?? 0) * diameter;
+  const imageStyle = [
+    StyleSheet.absoluteFill,
+    { top: imageInset, bottom: imageInset, left: imageInset, right: imageInset },
+  ];
+  const imageFit = imageFrame ? 'contain' : 'cover';
+  const backgroundColor = imageFrame?.backgroundColor ?? colors.surfaceVariant;
   const padding = (width - diameter) / 2;
   const insetX = (onPress ? 0 : inset) + padding;
   const viewportInset = inset + padding;
@@ -234,7 +250,7 @@ function PhotoCard({
           borderWidth: onPress ? 0 : 2,
           borderColor: colors.background,
           overflow: 'hidden',
-          backgroundColor: colors.surfaceVariant,
+          backgroundColor,
         },
         animatedStyle,
       ]}
@@ -251,7 +267,7 @@ function PhotoCard({
             onPress={onPress}
             borderRadius={diameter / 2}
             contentPadding={0}
-            color={colors.surfaceVariant}
+            color={backgroundColor}
             contentColor={colors.text}
             testID={`${testID}-action`}
           >
@@ -264,9 +280,9 @@ function PhotoCard({
                   <View pointerEvents="none" style={{ width: diameter, height: diameter }}>
                     <Image
                       source={item.source}
-                      contentFit="cover"
+                      contentFit={imageFit}
                       accessible={false}
-                      style={StyleSheet.absoluteFill}
+                      style={imageStyle}
                       testID={testID}
                     />
                   </View>
@@ -279,10 +295,10 @@ function PhotoCard({
       ) : 'source' in item ? (
         <Image
           source={item.source}
-          contentFit="cover"
+          contentFit={imageFit}
           cachePolicy="memory-disk"
           accessible={false}
-          style={StyleSheet.absoluteFill}
+          style={imageStyle}
           testID={testID}
         />
       ) : (

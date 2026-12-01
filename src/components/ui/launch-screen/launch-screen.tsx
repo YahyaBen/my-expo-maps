@@ -1,7 +1,6 @@
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useThemeColors } from '@/hooks/use-theme';
-import { screenInsets } from '@/lib/screen-insets';
-import { Column, RNHostView, Spacer } from '@expo/ui';
+import { Column, RNHostView } from '@expo/ui';
 import Constants from 'expo-constants';
 import { Image } from 'expo-image';
 import { version as expoVersion } from 'expo/package.json';
@@ -22,13 +21,11 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { getAppBrand } from '@/config/brand';
 import { navigationTheme } from '@/constants/navigation-theme';
-import { getBrandHeadingFont, getBrandLaunchArtwork } from '@/config/brand-assets';
-import { useLanguage } from '@/context/language.context';
+import { getBrandLaunchArtwork } from '@/config/brand-assets';
 import { useAppActive, useAppReducedMotion, useMotionEnabled } from '@/hooks/use-motion-enabled';
 import { UniversalHost } from '../host/universal-host';
 import { LoadingScreen } from '../loading/loading-state';
-import { nativeFillSize } from '../native/native-fill-width';
-import { UniversalTextContent } from '../text/universal-text';
+import { UniversalText } from '../text/universal-text';
 import { LaunchWave, LAUNCH_WAVE_HEIGHT as WAVE_HEIGHT } from './launch-wave';
 
 type LaunchScreenProps = {
@@ -68,18 +65,16 @@ function MinimalLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
 
 function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<LaunchScreenProps>) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const brand = getAppBrand();
-  const title = brand.presentation.launchTitle ?? brand.name;
   const version = Constants.expoConfig?.version;
-  const headingFont = getBrandHeadingFont(language, brand);
   const scheme = useColorScheme();
-  const launchArtwork = getBrandLaunchArtwork(brand, scheme);
+  const { type: artworkType, source: artworkSource, loop } = getBrandLaunchArtwork(brand, scheme);
   const colors = useThemeColors(scheme);
   const reducedMotion = useAppReducedMotion();
   const active = useAppActive();
   const animate = useMotionEnabled();
   const artwork = useRef<LottieView>(null);
+  const finishedArtwork = useRef<number>(undefined);
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const artworkSize = Math.max(
@@ -93,7 +88,14 @@ function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
   const offsetY = useSharedValue(0);
   const remainingHold = useRef(2_000);
   const [laidOut, setLaidOut] = useState(false);
+  const [artworkLaidOut, setArtworkLaidOut] = useState(false);
+  const [settledArtwork, setSettledArtwork] = useState<number>();
   const [holdComplete, setHoldComplete] = useState(false);
+  const layoutReady = laidOut && (artworkLaidOut || artworkSize === 0);
+  const ready =
+    layoutReady &&
+    (artworkType !== 'lottie' || artworkSize === 0 || settledArtwork === artworkSource);
+  const markArtworkReady = () => setSettledArtwork(artworkSource);
   const completed = useRef(false);
   const finish = useCallback(() => {
     if (completed.current) return;
@@ -102,12 +104,23 @@ function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
   }, [onExitComplete]);
 
   useEffect(() => {
-    if (animate) artwork.current?.play();
-    else artwork.current?.pause();
-  }, [animate, launchArtwork.source]);
+    if (!layoutReady || ready) return;
+    // Keep launch moving if the native player never emits a load or failure event.
+    const timeout = setTimeout(() => setSettledArtwork(artworkSource), 750);
+    return () => clearTimeout(timeout);
+  }, [layoutReady, ready, artworkSource]);
 
   useEffect(() => {
-    if (!laidOut || !active || holdComplete) return;
+    if (ready) onReady?.();
+  }, [onReady, ready]);
+
+  useEffect(() => {
+    if (ready && animate && finishedArtwork.current !== artworkSource) artwork.current?.play();
+    else artwork.current?.pause();
+  }, [ready, animate, artworkSource]);
+
+  useEffect(() => {
+    if (!ready || !active || holdComplete) return;
 
     // Overlap the visible branded hold with page preparation; count foreground time only.
     const startedAt = performance.now();
@@ -119,7 +132,7 @@ function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
       clearTimeout(hold);
       remainingHold.current = Math.max(0, remainingHold.current - (performance.now() - startedAt));
     };
-  }, [laidOut, active, holdComplete]);
+  }, [ready, active, holdComplete]);
 
   useEffect(() => {
     if (!exiting || !active || !holdComplete) return;
@@ -152,12 +165,11 @@ function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
   return (
     <Animated.View
       testID="app-brand-screen"
-      onLayout={() => {
-        setLaidOut(true);
-        onReady?.();
+      onLayout={({ nativeEvent: { layout } }) => {
+        if (layout.width > 0 && layout.height > 0) setLaidOut(true);
       }}
       accessible
-      accessibilityLabel={t('launch.loading', { brandName: title })}
+      accessibilityLabel={t('launch.loading', { brandName: brand.name })}
       pointerEvents="auto"
       style={[
         {
@@ -173,7 +185,8 @@ function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
       <View
         style={{
           height,
-          ...screenInsets(insets),
+          alignItems: 'center',
+          justifyContent: 'center',
           backgroundColor:
             colors.launchWaveBody ?? navigationTheme(scheme, colors).colors.background,
         }}
@@ -182,56 +195,64 @@ function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
           colorScheme={scheme}
           matchContents={false}
           ignoreSafeArea="all"
-          style={{ flex: 1 }}
+          style={{ width: artworkSize, height: artworkSize }}
         >
-          <Column
-            alignment="center"
-            spacing={16}
-            modifiers={nativeFillSize}
-            style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 16 }}
-          >
-            <Spacer flexible />
-            <RNHostView matchContents>
-              {launchArtwork.type === 'lottie' ? (
-                <LottieView
-                  ref={artwork}
-                  source={launchArtwork.source}
-                  autoPlay={animate}
-                  loop={animate}
-                  style={{ width: artworkSize, height: artworkSize }}
-                  testID="app-brand-artwork"
-                />
-              ) : (
-                <Image
-                  source={launchArtwork.source}
-                  contentFit="contain"
-                  style={{ width: artworkSize, height: artworkSize }}
-                  testID="app-brand-artwork"
-                  accessible={false}
-                />
-              )}
-            </RNHostView>
-            <UniversalTextContent
-              colorScheme={scheme}
-              textStyle={{ fontFamily: headingFont, fontSize: 28, fontWeight: '900' }}
-              testID="app-brand-name"
-            >
-              {title}
-            </UniversalTextContent>
-            <Spacer flexible />
-            {version ? (
-              <UniversalTextContent
-                colorScheme={scheme}
-                variant="caption"
-                tone="muted"
-                textStyle={{ textAlign: 'center' }}
-                testID="app-brand-version"
+          <Column style={{ width: artworkSize, height: artworkSize }}>
+            <RNHostView>
+              <View
+                collapsable={false}
+                style={{ flex: 1 }}
+                onLayout={({ nativeEvent: { layout } }) => {
+                  if (layout.width > 0 && layout.height > 0) setArtworkLaidOut(true);
+                }}
               >
-                {`${t('common.appVersion', { version })}\nExpo ${expoVersion}`}
-              </UniversalTextContent>
-            ) : null}
+                {artworkType === 'lottie' ? (
+                  <LottieView
+                    key={artworkSource}
+                    ref={artwork}
+                    source={artworkSource}
+                    loop={loop}
+                    onAnimationLoaded={markArtworkReady}
+                    onAnimationFailure={markArtworkReady}
+                    onAnimationFinish={(cancelled) => {
+                      if (!cancelled) finishedArtwork.current = artworkSource;
+                    }}
+                    style={{ flex: 1 }}
+                    testID="app-brand-artwork"
+                  />
+                ) : (
+                  <Image
+                    source={artworkSource}
+                    contentFit="contain"
+                    style={{ flex: 1 }}
+                    testID="app-brand-artwork"
+                    accessible={false}
+                  />
+                )}
+              </View>
+            </RNHostView>
           </Column>
         </UniversalHost>
+        {version ? (
+          <View
+            style={{
+              position: 'absolute',
+              left: insets.left + 16,
+              right: insets.right + 16,
+              bottom: insets.bottom + 16,
+            }}
+          >
+            <UniversalText
+              colorScheme={scheme}
+              variant="caption"
+              tone="muted"
+              textStyle={{ textAlign: 'center' }}
+              testID="app-brand-version"
+            >
+              {`${t('common.appVersion', { version })}\nExpo ${expoVersion}`}
+            </UniversalText>
+          </View>
+        ) : null}
       </View>
       {colors.launchWaveBody === undefined ? null : <LaunchWave colorScheme={scheme} />}
     </Animated.View>

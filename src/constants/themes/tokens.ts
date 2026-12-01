@@ -32,6 +32,10 @@ export interface SemanticColors {
   tableText: string;
   /** Foreground accent for primary text, links and native tint. */
   tint: string;
+  bannerBackground?: string;
+  bannerAccent?: string;
+  /** Near-white fill for the banner's difference blend. */
+  bannerMask?: string;
   selection: string;
   overlay: string;
   shadow: string;
@@ -66,10 +70,6 @@ export function createColorTokens(colors: SemanticColors) {
     tabBarInactive: colors.muted,
     tabBarSelectedBackground: colors.secondaryContainer,
     tabBarBorder: colors.divider,
-    tabBarGradientStart: colors.secondaryContainer,
-    tabBarGradientEnd: colors.surface,
-    tabBarHighlight: `${colors.tint}38`,
-    tabBarHighlightClear: `${colors.tint}00`,
     tabBarGlassTint: `${colors.surfaceRaised}D9`,
     tabBarGlassBorder: colors.border,
     tabBarGlassBackdrop: colors.surface,

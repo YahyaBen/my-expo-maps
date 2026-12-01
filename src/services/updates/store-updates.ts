@@ -1,4 +1,5 @@
 import { requireOptionalNativeModule } from 'expo';
+import { channel } from 'expo-updates';
 import { AppState, Platform } from 'react-native';
 import { getAppBrand } from '@/config/brand';
 
@@ -6,7 +7,8 @@ export function canCheckStoreUpdates() {
   return (
     !__DEV__ &&
     (Platform.OS === 'ios' || Platform.OS === 'android') &&
-    getAppBrand().variant === 'production' &&
+    // The build channel stays stable when an OTA replaces the manifest's brand metadata.
+    (channel || getAppBrand().variant) === 'production' &&
     requireOptionalNativeModule('ExpoInAppUpdates') !== null
   );
 }

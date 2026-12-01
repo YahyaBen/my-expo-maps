@@ -1,4 +1,22 @@
 {
+  "onboarding": {
+    "step": "{{current}}. adım / {{total}}",
+    "skip": "Atla",
+    "next": "Devam et",
+    "start": "Başla",
+    "discover": {
+      "title": "Başlangıç noktanı bul",
+      "description": "Bir sonraki iOS veya Android uygulamanda kullanabileceğin yerel ekranları ve tasarım kalıplarını keşfet."
+    },
+    "appearance": {
+      "title": "Uygulamayı kişiselleştir",
+      "description": "Ayarlar’dan farklı temalar dene, açık ve koyu mod arasında geçiş yap ve dilini seç."
+    },
+    "components": {
+      "title": "Uygulamanı oluşturmaya başla",
+      "description": "Bileşenler bölümünde düğmelerin, formların, listelerin ve daha fazlasının çalışan örneklerini incele."
+    }
+  },
   "discover": {
     "title": "Keşfet",
     "eyebrow": "YEREL UYGULAMA ŞABLONU",
@@ -251,20 +269,33 @@
     "confirmRequired": "Şifrenizi onaylayın.",
     "passwordMismatch": "Şifreler eşleşmiyor.",
     "recoveryCodeInvalid": "6 haneli kurtarma kodunu girin.",
-    "emailPlaceholder": "siz@ornek.com"
+    "emailPlaceholder": "siz@ornek.com",
+    "signInUnavailable": "Bu giriş seçeneği şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "exploreComponents": "Bileşenleri keşfet",
+    "resendAvailableAt": "Saat {{time}} itibarıyla yeni bir kod isteyebilirsiniz.",
+    "restoringSession": "Hesabınız hazırlanıyor.",
+    "demoHomeTitle": "Ana sayfa",
+    "greeting": "Merhaba, {{name}}.",
+    "demoCardTitle": "Bu alanı kendinize göre düzenleyin",
+    "demoDescription": "Bu örnek bir ana sayfadır. Gelecekteki kontrol paneliniz ve hesap özellikleriniz burada görünecektir.",
+    "signOut": "Çıkış yap"
   },
   "settings": {
+    "themeTransition": "Tema geçişi",
+    "transitions": {
+      "circular": "Dairesel",
+      "xbox": "Xbox açılışı"
+    },
     "tab": "Ayarlar",
     "title": "Uygulama Ayarları",
     "appearance": "Görünüm",
     "appIcon": "Uygulama simgesi",
-    "appIconRed": "Kırmızı",
     "appIconHint": "Simge seçmek için kaydırın, ardından Uygula'ya dokunun.",
     "appIconApply": "Uygula",
     "appIconCurrent": "Geçerli simgeniz bu.",
     "appIconUnavailable": "Simge şu anda değiştirilemiyor.",
     "appIconFailed": "Simge değiştirilemedi. Tekrar deneyin.",
-    "appIconPending": "Önceki değişiklik bekliyor. Yeniden denemek için Uygula'ya dokunun.",
+    "appIconPending": "Uygulamadan çıkınca simge değişecek.",
     "socialNotifications": "Sosyal bildirimler",
     "chat": "Sohbet",
     "chatDescription": "Özel mesajlar, grup mesajları ve grup davetleri.",
@@ -312,6 +343,7 @@
       "location": "Konumu kullan",
       "haptics": "Dokunsal geri bildirim",
       "notificationsHint": "Bildirimleri kapatmak veya sistem iznini kaldırmak için cihaz ayarlarını kullanın.",
+      "notificationsReminder": "Cihaz ayarlarından bu uygulama için bildirimleri etkinleştirin.",
       "requestFailed": "İzin güncellenemedi. Cihaz ayarlarını kontrol edip tekrar deneyin.",
       "settingsFailed": "Cihaz ayarları açılamadı. İzinleri değiştirmek için elle açın.",
       "saveFailed": "Cihaz tercihleri geri yüklenemedi veya kaydedilemedi. Yeniden başlatınca değişiklikler kaybolabilir.",
@@ -849,6 +881,14 @@
     "noComponents": "Bileşen bulunamadı."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Öğe {{number}}",
+      "archive": "Arşivle",
+      "delete": "Sil",
+      "archived": "Öğe arşivlendi.",
+      "deleted": "Öğe silindi.",
+      "reset": "Listeyi sıfırla"
+    },
     "browseCategories": "Yerel arayüz bileşenlerini ve uygulama akışlarını keşfedin. Bileşenleri tanımak ve örnekleri denemek için kategori seçin.",
     "categoryCount": "Bileşen: {{count}}",
     "categoryDescriptions": {
@@ -861,6 +901,8 @@
       "flows": "Görünüm, kimlik doğrulama, açılış ve kod doğrulama yaygın uygulama akışlarını destekler."
     },
     "descriptions": {
+      "timeline": "Olayları dikey bir zaman çizelgesinde sırayla gösterin.",
+      "charts": "Etkileşimli veri ve stil denetimleriyle grafik türlerini keşfedin.",
       "button": "Düğmeler işlem başlatır. Google hesabı düğmelerini, anlam renklerini, stilleri ve boyutları karşılaştırın.",
       "checkbox": "Onay kutusu bağımsız bir seçimi açar veya kapatır. İki durumu da deneyin.",
       "chip": "Çipler küçük seçimler ve işlemler sunar. Filtre, tek seçim, silinebilir etiket ve önerileri deneyin.",
@@ -881,6 +923,7 @@
       "page": "Sayfa tutarlı çerçeve, başlık ve boşluk sağlar. Başlık, metin ve yer tutucu düzenini keşfedin.",
       "list": "Liste, yerel kaydırma alanında satırlar sunar. Örnek bileşenleri gezin ve açmak için satıra dokunun.",
       "list-item": "Liste öğesi başlık, destek metni ve simgeyi dokunulabilir satırda toplar. Sayacı değiştirmek için dokunun.",
+      "swipeable-list-item": "Satırı kaydırın ve öğeyi arşivlemek veya silmek için görünen işleme dokunun.",
       "table": "Tablolar yapılandırılmış veriyi satır ve sütunlarla karşılaştırır. Örnek ödemeleri arayın, seçin, sıralayın, güncelleyin veya ayrıntıları açın.",
       "collapsible": "Açılır bölüm ilgili içeriği gösterir veya gizler. Açıp bir alanı düzenleyin, sonra kapatıp yeniden açın.",
       "refreshable-scroll-view": "Çekerek yenileme yeni içerik ister. İşlem sayısını güncellemek için aşağı çekin.",
@@ -888,20 +931,59 @@
       "stacked-carousel": "Yığılmış galeri fotoğrafları üst üste kartlarla sunar. Örnekler arasında kaydırın.",
       "story-list": "Hikâye listesi fotoğraf kartlarını yatay gösterir. Örnek koleksiyonu kaydırın.",
       "ios-home-grid": "Fotoğraf ızgarası görüntülere toplu bakış sağlar. Büyütmek için dokunun, sonra kapatın.",
-      "google-map": "Yerel Google haritasını kaydırın, yakınlaştırın, örnek işarete dokunun ve standart/uydu görünümünü karşılaştırın.",
+      "google-map": "Kazablanka’yı Google Haritalar’da açın.",
       "floating-action": "Kayan işlem önemli görevi erişilebilir tutar. Sayacı değiştirmek için dokunun.",
       "navigation": "Sekme çubuğu ana hedefleri değiştirir ve merkez işlemi erişilebilir tutar. Sekmeleri ve yükseltilmiş düğmeyi deneyin.",
+      "dropdown-menu": "Bir işlem seçmek veya davet seçeneklerini görmek için menüyü açın.",
       "popover": "Açılır pencere tetikleyicinin yanında ilgili içeriği gösterir. Açın ve sayfaya dönmek için kapatın.",
-      "bottom-sheet": "Alt panel geçerli ekran üstünde bir göreve odaklanır. Örnek paneli açıp kapatmayı deneyin.",
+      "bottom-sheet": "Alt paneller geçerli ekranın üzerinde odaklanmış içerik gösterir. Bannerı, özel başlık işlemlerini, yatay çipleri ve kaydırmayı deneyin.",
       "alert": "Uyarı önemli mesaja dikkat çeker. Bilgi uyarısı için düğmeye dokunun.",
+      "toast": "Kısa bir mesaj göstermek için bir düğmeye dokunun.",
       "loading": "Yükleme göstergeleri işin sürdüğünü belirtir. Etkinlik göstergesini ve kaydırıcı kontrollü ilerlemeyi karşılaştırın.",
       "empty-state": "Boş durum eksik içeriği açıklar ve sonraki adımı sunar. Oluştur, içe aktar ve bilgi işlemlerini deneyin.",
       "skeleton": "İskeletler içerik yüklenirken yer ayırır. Bu sabit yer tutucular bir görseli ve iki satırı temsil eder.",
       "appearance": "Görünüm kontrolleri açık, koyu veya sistem modunu seçer. Kayıtlı görünümü değiştirmek için seçim yapın.",
       "auth": "Kimlik doğrulama çerçevesi hesap ekranlarını başlık ve klavyeye uyumlu içerikle düzenler. Örnek ad formunu deneyin.",
+      "login": "Google veya e-posta ve şifre ile giriş yapma sayfası.",
+      "register": "Google veya e-posta ve şifre formuyla kayıt olma sayfası.",
       "launch-screen": "Açılış ekranı uygulama hazırlanırken markayı tanıtır. Çıkış animasyonunu önizlemek için dokunun.",
+      "onboarding": "Uygulamayı tanıtan üç adımlı turu deneyin.",
       "otp-bottom-sheet": "Doğrulama paneli altı haneli kod toplar. Yerel deneme için açıp 123456 girin.",
       "verification-code-face": "Kod girişi altı haneyi hareketli karakterle birleştirir. Başarı için 123456, hata için başka kod girin."
+    },
+    "timeline": {
+      "placed": "Sipariş verildi",
+      "shipped": "Sipariş gönderildi",
+      "shippedDescription": "Paket teslimat adresinize doğru yolda.",
+      "delivered": "Teslim edildi"
+    },
+    "sheets": {
+      "basic": "Temel panel",
+      "promo": "Banner içeren panel",
+      "place": "İşlemler ve çipler",
+      "hint": "Bannerları, kapatma ve diğer işlem düğmelerini, yatay çipleri ve kaydırmayı deneyin. Değişiklikler bu önizlemede kalır.",
+      "promoTitle": "Kendinizi ifade etmenin yeni yollarını keşfedin",
+      "promoDescription": "Bir banner, birkaç avantaj ve tek bir net işlem.",
+      "promoAction": "Teklifi deneyin",
+      "benefitProfile": "Size özel olsun",
+      "benefitProfileHint": "Profilinize kişisel bir dokunuş katın.",
+      "benefitEmoji": "Daha fazla tepki seçeneği",
+      "benefitEmojiHint": "Her sohbete kişiliğinizi katın.",
+      "benefitUpload": "Daha fazlası için alan",
+      "benefitUploadHint": "Sevdiğiniz dosyaları ve anları paylaşın.",
+      "placeTitle": "Mahallenin buluşma noktası",
+      "placeDescription": "Yerel önizleme · 5 dakika uzaklıkta",
+      "directions": "Yol tarifi",
+      "start": "Başlat",
+      "share": "Paylaş",
+      "save": "Kaydet",
+      "saved": "Kaydedildi",
+      "more": "Diğer işlemler",
+      "details": "Ayrıntılar",
+      "detailsHint": "Son işleme ulaşmak için ayrıntıları kaydırın.",
+      "finalAction": "Keşfi bitir",
+      "dismissible": "Kaydırarak veya dışarı dokunarak kapatmaya izin ver",
+      "actionCount": "Yapılan işlemler: {{count}}"
     },
     "googleMap": {
       "mapType": "Harita türü",
@@ -939,11 +1021,24 @@
       "import": "Proje içe aktar",
       "learnMore": "Daha fazla bilgi"
     },
+    "overlays": {
+      "open": "Aç",
+      "profile": "Profil",
+      "billing": "Faturalandırma",
+      "keyboardShortcuts": "Klavye kısayolları",
+      "team": "Ekip",
+      "inviteUsers": "Kullanıcı davet et",
+      "message": "Mesaj",
+      "more": "Daha fazla…",
+      "newTeam": "Yeni ekip",
+      "support": "Destek"
+    },
     "badges": {
       "default": "Rozet",
       "secondary": "İkincil",
       "destructive": "Yıkıcı",
-      "outline": "Çerçeveli"
+      "outline": "Çerçeveli",
+      "verified": "Doğrulanmış"
     },
     "forms": {
       "examples": "Form örnekleri",
@@ -998,6 +1093,12 @@
         "disabled": "Bu alan düzenlenemez.",
         "readOnly": "Bu bilgiyi seçip kopyalayabilirsiniz."
       }
+    },
+    "toast": {
+      "success": "Değişiklikleriniz kaydedildi.",
+      "warning": "Çevrimdışı çalışıyorsunuz.",
+      "info": "Yeni bir sürüm mevcut.",
+      "error": "Değişiklikleriniz kaydedilemedi. Tekrar deneyin."
     },
     "tables": {
       "title": "Ödemeler",
@@ -1132,6 +1233,8 @@
     "pullToRefresh": "İşlem sayısını güncellemek için aşağı çekin.",
     "notFound": "Bu bileşen bulunamadı.",
     "names": {
+      "timeline": "Zaman çizelgesi",
+      "charts": "Grafikler",
       "button": "Düğme",
       "checkbox": "Onay kutusu",
       "chip": "Çip",
@@ -1152,6 +1255,7 @@
       "page": "Sayfa",
       "list": "Liste",
       "list-item": "Liste öğesi",
+      "swipeable-list-item": "Kaydırılabilir liste öğesi",
       "table": "Tablo",
       "collapsible": "Daraltılabilir bölüm",
       "refreshable-scroll-view": "Çekerek yenileme",
@@ -1162,17 +1266,116 @@
       "google-map": "Google Haritalar",
       "floating-action": "Kayan işlem",
       "navigation": "Gezinme çubuğu",
+      "dropdown-menu": "Açılır menü",
       "popover": "Açılır pencere",
       "bottom-sheet": "Alt panel",
       "alert": "Uyarı",
+      "toast": "Kısa bildirim",
       "loading": "Yükleme",
       "empty-state": "Boş durum",
       "skeleton": "İskelet",
       "appearance": "Görünüm",
       "auth": "Kimlik doğrulama çerçevesi",
+      "login": "Giriş yap",
+      "register": "Kayıt ol",
       "launch-screen": "Açılış ekranı",
+      "onboarding": "Uygulama turu",
       "otp-bottom-sheet": "Doğrulama paneli",
       "verification-code-face": "Doğrulama kodu yüzü"
+    }
+  },
+  "charts": {
+    "showValues": "Grafiklerin içinde değerleri göster",
+    "open": "Açılış",
+    "close": "Kapanış",
+    "low": "En düşük",
+    "high": "En yüksek",
+    "positive": "Yükseliş",
+    "negative": "Düşüş",
+    "neutral": "Değişmedi",
+    "title": "Grafik galerisi",
+    "intro": "15 grafik çeşidini keşfedin. Sonuçları karşılaştırmak için örnek verileri ve stili değiştirin.",
+    "sampleData": "Örnek veriler",
+    "customize": "Grafikleri özelleştir",
+    "dataControls": "Veri değişkenleri",
+    "styleControls": "Görünüm",
+    "seriesControls": "Seriler ve düzen",
+    "pointCount": "Örnekler",
+    "baseline": "Temel düzey",
+    "variation": "Değişkenlik",
+    "regenerate": "Yeni veri oluştur",
+    "reset": "Tümünü sıfırla",
+    "palette": "Renk paleti",
+    "palettes": {
+      "theme": "Tema",
+      "ocean": "Okyanus",
+      "sunset": "Gün batımı"
+    },
+    "curve": "Çizgi eğrisi",
+    "curves": {
+      "linear": "Düz",
+      "natural": "Yumuşak",
+      "stepAfter": "Basamaklı"
+    },
+    "strokeWidth": "Çizgi kalınlığı",
+    "opacity": "Dolgu opaklığı",
+    "barWidth": "Çubuk genişliği",
+    "rounded": "Yuvarlatılmış çubuklar",
+    "innerRadius": "Halka boşluğu",
+    "showGrid": "Izgarayı göster",
+    "showAxes": "Eksenleri göster",
+    "showPoints": "Noktaları göster",
+    "animated": "Değişiklikleri canlandır",
+    "animationsHint": "Animasyonlar hareket tercihinize uyar ve bu ekran etkin olmadığında duraklatılır.",
+    "pointCountValue": "{{count}} örnek",
+    "percent": "%{{value}}",
+    "points": "{{value}} pt",
+    "series": {
+      "primary": "Birincil",
+      "secondary": "İkincil",
+      "tertiary": "Üçüncül"
+    },
+    "summary": "Son {{latest}} · En düşük {{min}} · En yüksek {{max}}",
+    "accessibility": "{{chart}}. {{count}} örnek. Son değer {{latest}}. En düşük {{min}}. En yüksek {{max}}.",
+    "dataPreview": "Örnek değerleri görüntüle",
+    "sample": "Örnek",
+    "value": "Değer",
+    "secondaryValue": "İkincil",
+    "tertiaryValue": "Üçüncül",
+    "empty": "Grafik verisi yok",
+    "kinds": {
+      "line": "Çizgi",
+      "multi-line": "Çoklu çizgi",
+      "area": "Alan",
+      "stacked-area": "Yığılmış alan",
+      "range-area": "Aralık alanı",
+      "bar": "Çubuk",
+      "grouped-bar": "Gruplandırılmış çubuklar",
+      "stacked-bar": "Yığılmış çubuklar",
+      "horizontal-bar": "Yatay çubuklar",
+      "horizontal-grouped-bar": "Yatay gruplandırılmış çubuklar",
+      "horizontal-stacked-bar": "Yatay yığılmış çubuklar",
+      "scatter": "Dağılım",
+      "candlestick": "Mum",
+      "pie": "Pasta",
+      "donut": "Halka"
+    },
+    "descriptions": {
+      "line": "Örnekler arasındaki değişimleri izleyin.",
+      "multi-line": "Üç seriyi aynı ölçekte karşılaştırın.",
+      "area": "Bir serinin altındaki alanı doldurun.",
+      "stacked-area": "Üç serinin toplama katkısını görün.",
+      "range-area": "Her örneğin en düşük ve en yüksek değeri arasındaki bandı gösterin.",
+      "bar": "Her örneğin değerini karşılaştırın.",
+      "grouped-bar": "Serileri yan yana karşılaştırın.",
+      "stacked-bar": "Toplamları ve bileşimlerini karşılaştırın.",
+      "horizontal-bar": "Örnek değerlerini yatay bir ölçekte okuyun.",
+      "horizontal-grouped-bar": "Üç seriyi yatay gruplar halinde karşılaştırın.",
+      "horizontal-stacked-bar": "Yatay toplamları serilere bölünmüş olarak gösterin.",
+      "scatter": "Tek tek gözlemleri karşılaştırın.",
+      "candlestick": "Açılış, en yüksek, en düşük ve kapanış değerlerini inceleyin.",
+      "pie": "Her örneği bütünün bir parçası olarak karşılaştırın.",
+      "donut": "Payları ayarlanabilir bir merkezle karşılaştırın."
     }
   }
 }

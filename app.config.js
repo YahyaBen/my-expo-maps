@@ -3,15 +3,22 @@ const assets = require('./config/brand-assets.json');
 const { build: buildProfiles } = require('./eas.json');
 
 module.exports = ({ config }) => {
-  const { brand, variant } = resolveBrand();
-  const updateChannel = buildProfiles[process.env.EAS_BUILD_PROFILE]?.channel ?? variant;
+  const { brand, variant, apiUrl, googleMaps, googleAuth, pushTopic } = resolveBrand();
+  const updateChannel =
+    process.env.LOCAL_ANDROID_RELEASE === '1'
+      ? 'production'
+      : (buildProfiles[process.env.EAS_BUILD_PROFILE]?.channel ?? variant);
   const headingFont = assets.headingFonts[brand.presentation.headingFont];
-  const androidGoogleMapsApiKey = process.env.GOOGLE_MAPS_ANDROID_API_KEY?.trim();
-  const iosGoogleMapsApiKey = process.env.GOOGLE_MAPS_IOS_API_KEY?.trim();
+  const androidGoogleMapsApiKey = googleMaps.androidApiKey || undefined;
+  const iosGoogleMapsApiKey = googleMaps.iosApiKey || undefined;
+  const googleIosClientId = googleAuth.iosClientId;
+  const alternateIcons = Object.entries(brand.alternateIcons);
 
   return {
     ...config,
     name: brand.name,
+    description: brand.description,
+    version: brand.version,
     slug: brand.slug,
     scheme: brand.scheme,
     icon: brand.icon,
@@ -28,11 +35,13 @@ module.exports = ({ config }) => {
       ...config.ios,
       icon: brand.ios.icon ?? brand.icon,
       bundleIdentifier: brand.ios.bundleIdentifier,
+      buildNumber: brand.ios.buildNumber,
     },
     android: {
       ...config.android,
       icon: brand.android.icon ?? brand.icon,
       package: brand.android.package,
+      versionCode: brand.android.versionCode,
       adaptiveIcon: brand.android.adaptiveIcon,
       googleServicesFile: brand.android.googleServicesFile,
     },
@@ -49,48 +58,76 @@ module.exports = ({ config }) => {
         variant,
         presentation: brand.presentation,
         pushNotifications: Boolean(brand.android.googleServicesFile),
+        pushTopic,
+        apiUrl,
+        googleAuth,
       },
     },
     plugins: [
       ...(config.plugins ?? []),
+      ...(process.env.LOCAL_ANDROID_RELEASE === '1' ? ['./config/with-local-android-release'] : []),
+      ...(googleIosClientId
+        ? [
+            [
+              'react-native-nitro-google-signin',
+              {
+                iosUrlScheme: googleIosClientId.split('.').reverse().join('.'),
+              },
+            ],
+          ]
+        : brand.android.googleServicesFile
+          ? ['react-native-nitro-google-signin']
+          : []),
       ['react-native-maps', { androidGoogleMapsApiKey, iosGoogleMapsApiKey }],
+      ['./config/with-google-station-clustering', { enabled: Boolean(iosGoogleMapsApiKey) }],
       ['expo-dev-client', { addGeneratedScheme: variant === 'development' }],
       ['expo-font', { fonts: headingFont.file ? [headingFont.file] : [] }],
-      ...(brand.lightIcon || brand.redIcon
+      [
+        'expo-widgets',
+        {
+          bundleIdentifier: `${brand.ios.bundleIdentifier}.ExpoWidgetsTarget`,
+          groupIdentifier: `group.${brand.ios.bundleIdentifier}`,
+          enableAndroid: true,
+          widgets: [
+            {
+              name: 'WelcomeWidget',
+              displayName: 'Counter',
+              description: 'Count up or down from your home screen.',
+              ios: {
+                supportedFamilies: ['systemSmall'],
+                initialLayout: './src/widgets/counter-widget.ios.tsx',
+              },
+              android: {
+                minWidth: 110,
+                targetCellWidth: 2,
+                targetCellHeight: 2,
+                resizeMode: 'none',
+                initialLayout: './src/widgets/counter-widget.android.tsx',
+              },
+            },
+          ],
+        },
+      ],
+      ...(alternateIcons.length
         ? [
             [
               'expo-awesome-app-icon',
               {
-                icons: {
-                  ...(brand.lightIcon
-                    ? {
-                        light: {
-                          ios: { light: brand.lightIcon },
-                          android: {
-                            image: brand.lightIcon,
-                            foregroundImage: brand.android.lightIconForeground,
-                            backgroundColor:
-                              brand.android.lightIconBackgroundColor ??
-                              brand.android.adaptiveIcon?.backgroundColor,
-                          },
-                        },
-                      }
-                    : {}),
-                  ...(brand.redIcon
-                    ? {
-                        red: {
-                          ios: { light: brand.redIcon },
-                          android: {
-                            image: brand.redIcon,
-                            foregroundImage: brand.android.redIconForeground,
-                            backgroundColor:
-                              brand.android.redIconBackgroundColor ??
-                              brand.android.adaptiveIcon?.backgroundColor,
-                          },
-                        },
-                      }
-                    : {}),
-                },
+                icons: Object.fromEntries(
+                  alternateIcons.map(([name, { image, foregroundImage, backgroundColor }]) => [
+                    name,
+                    {
+                      ios: { light: image },
+                      android: {
+                        image,
+                        foregroundImage,
+                        backgroundColor: foregroundImage
+                          ? (backgroundColor ?? brand.android.adaptiveIcon?.backgroundColor)
+                          : undefined,
+                      },
+                    },
+                  ]),
+                ),
               },
             ],
           ]
@@ -100,7 +137,10 @@ module.exports = ({ config }) => {
         {
           image: brand.splash.image,
           backgroundColor: brand.splash.backgroundColor,
-          dark: { backgroundColor: brand.splash.darkBackgroundColor },
+          dark: {
+            backgroundColor: brand.splash.darkBackgroundColor,
+            image: brand.splash.darkImage,
+          },
           imageWidth: 200,
           resizeMode: 'contain',
         },

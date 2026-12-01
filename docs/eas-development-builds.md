@@ -1,11 +1,11 @@
 # EAS builds
 
-## Project configuration
+## Link a clone
 
-The app is linked through `eas.owner` and `eas.projectId` in
-`config/brands/template.json`. Its slug is `expo-maps-template` and its project ID is
-`78e612d4-0ae1-44e3-a540-a7bf075b5fd0`. Production requires a project ID. Local
-development accepts an empty ID. The internal brand selector remains `template`.
+Set `app.eas.owner` and `app.eas.projectId` in `config/app.js` to the
+account and UUID of your EAS project. Set `app.slug` to match that project.
+Production requires a project ID. Local development accepts
+an empty ID.
 
 ```sh
 npm ci
@@ -26,11 +26,14 @@ for platform credentials.
 | `development`        | Android debug APK or iOS Simulator development client |
 | `development-device` | Development client for physical iOS devices           |
 | `preview`            | Internal release APK / signed iOS internal build      |
-| `production`         | Store binaries with remote version increment          |
+| `production`         | Store binaries with remote EAS build numbers          |
 
-All profiles use the brand manifest's `name` as the installed app name. The
-default brand displays `Maps Carburant FR`. Install a new native build to apply a
-name change.
+Installed names combine the app name and the selected variant suffix in
+`config/app.js`. Maps uses the same app name across variants. Install a new
+native build to apply a name change. EAS manages build numbers remotely and
+production builds auto-increment. For local store builds, update
+`app.android.versionCode` and `app.ios.buildNumber` to numbers above the latest
+uploaded builds.
 
 ```sh
 npx eas-cli@latest build --platform ios --profile development
@@ -42,28 +45,29 @@ npx eas-cli@latest build --platform all --profile production
 EAS chooses the SDK-compatible iOS image through `image: auto`. Development Android
 limits Gradle to one worker with parallel execution disabled. Preview explicitly creates
 an installable APK. Production creates the store Android app bundle by default.
-Build profiles share the manifest's project ID. No backend URL is required.
+Build profiles share `app.eas.projectId`. No backend URL is required.
 
-For direct local Gradle builds, increment `expo.android.versionCode` in
-`app.json` above every code already uploaded to Google Play, then run Expo prebuild
-for the selected variant before rebuilding. The production profile's
-`autoIncrement` applies to EAS builds; a direct Gradle build does not use it.
+The app opens the public Discover shell. Login and Register are listed under
+Components → App flows; they do not gate the catalog or Home tab.
 
-All profiles open the template app and its component pages.
+## Local Android release
+
+Use the [local Android release runbook](local-android-build.md) to produce a
+signed AAB with the installed SDK, Expo prebuild, and Gradle.
 
 ## Native identity and integrations
 
 EAS project UUIDs identify Expo projects, not store apps. Account access, Android
 signing, Apple credentials and device provisioning are still required where
 applicable. Separate products need unique app IDs, display names and assets in the
-brand manifest. Keeping an existing package ID updates/replaces that installed app.
+`config/app.js`. Keeping an existing package ID updates/replaces that installed app.
 
-`config/brand.js` derives each variant's identity from the manifest so development,
+`config/brand.js` derives each variant's identity from `config/app.js` so development,
 preview and production can be installed together:
 
 | Variant       | Android package / iOS bundle ID | URL scheme suffix |
 | ------------- | ------------------------------- | ----------------- |
-| `production`  | Manifest's base ID              | None              |
+| `production`  | App's base ID                   | None              |
 | `preview`     | Base ID + `.preview`            | `.preview`        |
 | `development` | Base ID + `.dev`                | `.dev`            |
 
@@ -80,15 +84,17 @@ The app uses `expo-notifications` and Expo Push Service. Settings displays one
 selectable `[Expo] Push token` for testing. Android transport uses FCM underneath
 Expo, so the Google services files and FCM v1 sending credentials remain required.
 
-| Variant     | Android application ID           | Google services file               | Firebase project  |
-| ----------- | -------------------------------- | ---------------------------------- | ----------------- |
-| Development | `com.hyrkul.mapscarburantfr.dev` | `google-services.development.json` | `expo-g-maps`     |
-| Production  | `com.hyrkul.mapscarburantfr`     | `google-services.json`             | `expo-g-maps-dev` |
+| Variant     | Android application ID          | Google services file               | Firebase project           |
+| ----------- | ------------------------------- | ---------------------------------- | -------------------------- |
+| Development | `com.hyrkul.mobiletemplate.dev` | `google-services.development.json` | `expo-template-dev-hyrkul` |
+| Production  | `com.hyrkul.mobiletemplate`     | `google-services.json`             | `expo-template-hyrkul`     |
 
-In `config/brands/template.json`, `android.googleServicesFile` accepts one file
-path or a map by variant. Each file must contain a client matching the resolved
-Android package. Preview has no file configured; register its `.preview` package
-and add its Google services file before enabling remote push for that variant.
+In `config/app.js`, set `variants.development.googleServicesFile` and
+`variants.production.googleServicesFile` to the separate downloaded Firebase
+Android app JSON files. Each file must contain a client matching the resolved
+Android package. The resolver rejects missing files, malformed JSON and mismatched
+package names before building. Preview has an empty path; register its `.preview`
+package and fill `variants.preview.googleServicesFile` before enabling Android push.
 Expo copies the selected file and configures Google services during prebuild.
 
 Configure sending credentials and test:
@@ -123,11 +129,9 @@ checking OS permission and creating the notification channel. The selected EAS
 project ID comes from Expo configuration; the application ID comes from the
 installed binary. Registration runs while Settings is visible. The field rereads
 on resume and supports manual retry; Expo manages native device-token mapping.
-Notification permission is checked after launch and each return from the background
-on iOS and Android. Missing permission is requested through the native system dialog
-if the OS permits it. Granted or blocked permission skips the prompt; no custom
-reminder or automatic settings redirect is shown. A system dialog's
-inactive-to-active transition does not repeat it.
+The app checks notification permission after launch and on return from the background
+on iOS and Android. It shows the system prompt for the first request. If permission
+is still off on a later open, a dismissible reminder links to device settings.
 Android also configures foreground presentation; startup does not register a new
 Expo token. Native Expo delivery handles background
 alerts. Notification taps open the app without feature-specific routing; custom
@@ -135,21 +139,18 @@ silent background work is not configured.
 
 ### Android broadcast topic through Expo
 
-Configured Android development and production installs subscribe to
-`all-testing-maps` with Expo's `subscribeToTopicAsync()` after notification
-permission is granted. The app tries after the startup permission request finishes,
-on returning to the foreground, and during Settings token registration.
-Topic work does not block launch or Expo token display; failures
-are logged and the next registration/resume can retry. Preview has no Firebase
-configuration and iOS does not subscribe. Existing installs join when they run
-the updated app with notification permission granted.
+Android installs subscribe to `variants.<variant>.pushTopic` in `config/app.js`
+with Expo’s `subscribeToTopicAsync()` after notification permission is granted.
+Maps development and production use their existing Firebase topic. Preview has
+no configured Firebase client or topic. The app tries after the startup
+permission request, when returning to the foreground, and during Settings token
+registration. Topic work runs in the background and can retry on the next app
+entry. Set the topic to `''` to disable subscription for a variant.
 
 This is an FCM topic managed through the Expo Android API. Send topic messages
-from the matching Firebase project: `expo-g-maps` for development or
-`expo-g-maps-dev` for production. Topics are scoped to each Firebase project;
-sending to the development project's topic does not reach production installs.
-Use Firebase Console or a trusted FCM sender. Expo Push Service and its test tool
-accept Expo token recipients rather than topic names. To broadcast through Expo Push Service
+from the development Firebase project (`expo-template-dev-hyrkul`) using Firebase
+Console or a trusted FCM sender. Expo Push Service and its test tool accept Expo
+token recipients rather than topic names. To broadcast through Expo Push Service
 across Android and iOS, a backend must retain the recipient Expo push tokens.
 No push-token backend contract is configured in this template.
 
@@ -159,7 +160,7 @@ Expo development/release binary; rebuild if that native module is unavailable.
 See [Expo topic APIs](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/#notificationssubscribetotopicasynctopic).
 
 Remote iOS setup remains pending APNs credentials and its own device verification.
-The existing `GoogleService-Info.plist` is unreferenced. Expo Go cannot test Android
+Expo Go cannot test Android
 remote push notifications; use a development build. An Expo token alone does not
 prove EAS sending credentials are configured. See
 [Expo notification APIs](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/)
@@ -167,8 +168,7 @@ and [FCM v1 credentials for Expo](https://docs.expo.dev/push-notifications/fcm-c
 
 [App updates](app-updates.md) use the selected brand's EAS project, an app-version
 runtime policy and profile-specific channels. Store updates use the installed
-native identity. Build/sign/submit and OTA publishing run through EAS; no build,
-store submission or update publication is performed by cloning the repo.
+native identity. EAS handles cloud builds, store submissions, and OTA publishing.
 
 ## Verification scope
 

@@ -23,8 +23,9 @@ start remote verification.
 
 - Reuse `otp-bottom-sheet/otp-input.tsx` for entry and `verification-face.tsx`
   for artwork. The sheet composes these same helpers without a second input.
-- Normalize Arabic, Persian and full-width digits to ASCII, strip pasted
-  separators and cap entry at six digits. `onChangeText` receives that code.
+- Normalize Arabic, Persian, Devanagari (Hindi) and full-width digits to ASCII,
+  strip pasted separators and cap entry at six digits. `onChangeText` receives
+  that code.
 - `onComplete` receives ASCII digits after a new complete six-digit change
   event. It never fires from render, effects or externally supplied values.
 - Use one numeric field without mount autofocus. Blur on a complete numeric
@@ -36,8 +37,8 @@ start remote verification.
 - `faceSize` scales the 96-unit Skia drawing and its surrounding rotation space.
   Keep artwork helpers in this family; child selectors derive from `testID`.
 
-Use a consuming native screen to verify controlled six-digit values,
-supplied error/disabled states,
+Use the [verification-code example](../../../src/features/template/component-screen.tsx)
+to verify the controlled six-digit fixtures, supplied error/disabled states,
 completion counts, supported digit scripts, Reset, keyboard behavior, reduced
 motion, RTL and both appearances. The sample success code exists only in the
 fixture, never in the shared component.

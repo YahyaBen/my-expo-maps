@@ -1,58 +1,20 @@
 {
-  "map": {
-    "title": "Carte",
-    "accessibilityLabel": "Google Maps. Faites glisser pour déplacer la carte et pincez pour zoomer.",
-    "mode": "Type de carte",
-    "standard": "Plan",
-    "satellite": "Satellite",
-    "centerLocation": "Centrer sur ma position",
-    "locationDisabled": "La localisation est désactivée dans l’application. Activez-la dans les Réglages pour centrer la carte.",
-    "unavailable": "Carte indisponible",
-    "unavailableHint": "Installez une version avec Google Maps activé pour afficher la carte.",
-    "filters": {
-      "open": "Rechercher une station",
-      "title": "Votre recherche",
-      "fuel": "Carburant *",
-      "district": "Département",
-      "municipality": "Commune",
-      "stationType": "Type de station",
-      "brand": "Enseigne",
-      "all": "Tous",
-      "useLocation": "Utiliser ma position",
-      "maxPrice": "Prix max (€/L)",
-      "pricePlaceholder": "Sans limite",
-      "adblue": "Uniquement les stations avec AdBlue",
-      "discounts": "Appliquer mes réductions",
-      "discountAmount": "Ma réduction (c€/L)",
-      "search": "Rechercher",
-      "reset": "Réinitialiser les filtres",
-      "summary_one": "{{fuel}} · {{count}} filtre appliqué",
-      "summary_other": "{{fuel}} · {{count}} filtres appliqués",
-      "fuels": {
-        "diesel": "Gazole",
-        "e10": "SP95-E10",
-        "sp98": "SP98",
-        "e85": "Superéthanol E85",
-        "lpg": "GPL",
-        "offRoadDiesel": "Gazole agricole (coloré)"
-      },
-      "districts": {
-        "paris": "Paris (75)",
-        "rhone": "Rhône (69)",
-        "bouchesDuRhone": "Bouches-du-Rhône (13)"
-      },
-      "municipalities": {
-        "paris": "Paris",
-        "lyon": "Lyon",
-        "villeurbanne": "Villeurbanne",
-        "marseille": "Marseille",
-        "aixEnProvence": "Aix-en-Provence"
-      },
-      "stationTypes": {
-        "supermarket": "Supermarché",
-        "motorway": "Autoroute",
-        "independent": "Indépendante"
-      }
+  "onboarding": {
+    "step": "Étape {{current}} sur {{total}}",
+    "skip": "Passer",
+    "next": "Continuer",
+    "start": "Commencer",
+    "discover": {
+      "title": "Trouvez votre point de départ",
+      "description": "Explorez des écrans natifs et des modèles de conception pour votre prochaine app iOS ou Android."
+    },
+    "appearance": {
+      "title": "Personnalisez votre app",
+      "description": "Essayez différents thèmes, passez du mode clair au mode sombre et choisissez votre langue dans les réglages."
+    },
+    "components": {
+      "title": "Commencez à créer",
+      "description": "Découvrez des exemples fonctionnels de boutons, de formulaires, de listes et plus encore dans Composants."
     }
   },
   "discover": {
@@ -307,20 +269,33 @@
     "confirmRequired": "Confirmez votre mot de passe.",
     "passwordMismatch": "Les mots de passe ne correspondent pas.",
     "recoveryCodeInvalid": "Saisissez le code de récupération à 6 chiffres.",
-    "emailPlaceholder": "you@example.com"
+    "emailPlaceholder": "you@example.com",
+    "signInUnavailable": "Cette option de connexion est indisponible pour le moment. Veuillez réessayer plus tard.",
+    "exploreComponents": "Explorer les composants",
+    "resendAvailableAt": "Vous pourrez demander un nouveau code à {{time}}.",
+    "restoringSession": "Préparation de votre compte.",
+    "demoHomeTitle": "Accueil",
+    "greeting": "Bonjour, {{name}}.",
+    "demoCardTitle": "Un espace à votre image",
+    "demoDescription": "Voici un exemple de page d’accueil. Votre futur tableau de bord et les fonctionnalités de votre compte apparaîtront ici.",
+    "signOut": "Se déconnecter"
   },
   "settings": {
     "tab": "Réglages",
     "title": "Paramètres de l’application",
     "appearance": "Apparence",
+    "themeTransition": "Transition du thème",
+    "transitions": {
+      "circular": "Circulaire",
+      "xbox": "Intro Xbox"
+    },
     "appIcon": "Icône de l’application",
-    "appIconRed": "Rouge",
     "appIconHint": "Balayez pour choisir une icône, puis touchez Appliquer.",
     "appIconApply": "Appliquer",
     "appIconCurrent": "C’est votre icône actuelle.",
     "appIconUnavailable": "Le changement d’icône est indisponible pour le moment.",
     "appIconFailed": "Impossible de changer l’icône. Réessayez.",
-    "appIconPending": "Le changement précédent est toujours en attente. Touchez Appliquer pour réessayer.",
+    "appIconPending": "L’icône changera lorsque vous quitterez l’application.",
     "socialNotifications": "Notifications sociales",
     "chat": "Chat",
     "chatDescription": "Messages directs, messages de groupe et invitations de groupe.",
@@ -368,6 +343,7 @@
       "location": "Utiliser la localisation",
       "haptics": "Retour haptique",
       "notificationsHint": "Utilisez les réglages du téléphone pour désactiver les notifications ou retirer les autorisations système.",
+      "notificationsReminder": "Activez les notifications pour cette application dans les réglages de votre appareil.",
       "requestFailed": "Impossible de modifier l’autorisation. Vérifiez les réglages du téléphone et réessayez.",
       "settingsFailed": "Impossible d’ouvrir les réglages du téléphone. Ouvrez-les manuellement pour modifier les autorisations.",
       "saveFailed": "Impossible de restaurer ou d’enregistrer les préférences du téléphone. Les modifications risquent d’être perdues au redémarrage.",
@@ -900,6 +876,14 @@
     "noComponents": "Aucun composant trouvé."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Élément {{number}}",
+      "archive": "Archiver",
+      "delete": "Supprimer",
+      "archived": "Élément archivé.",
+      "deleted": "Élément supprimé.",
+      "reset": "Réinitialiser la liste"
+    },
     "browseCategories": "Explorez les composants natifs et les parcours de l’app. Choisissez une catégorie pour comprendre le rôle de chaque composant et essayer ses exemples.",
     "categoryCount": "Composants : {{count}}",
     "categoryDescriptions": {
@@ -912,6 +896,8 @@
       "flows": "Apparence, écrans d’authentification, lancement et vérification de code accompagnent les parcours courants d’une app."
     },
     "descriptions": {
+      "timeline": "Affichez les événements dans l’ordre sur une chronologie verticale.",
+      "charts": "Explorez les types de graphiques avec des données et des réglages de style interactifs.",
       "button": "Les boutons déclenchent des actions. Comparez les boutons Google, les couleurs sémantiques, les variantes et les tailles.",
       "checkbox": "Une case à cocher active ou retire un choix indépendant. Cochez cet exemple pour essayer ses deux états.",
       "chip": "Les puces proposent des choix et des actions compacts. Essayez les filtres, le choix unique, les étiquettes et les suggestions.",
@@ -932,6 +918,7 @@
       "page": "Une page fournit un cadre, un en-tête et des espacements cohérents. Explorez cette composition de titre, texte et espace réservé.",
       "list": "Une liste présente des lignes dans un conteneur à défilement natif. Parcourez les composants et touchez une ligne pour l’ouvrir.",
       "list-item": "Une ligne de liste réunit titre, texte secondaire et icône dans une zone interactive. Touchez-la pour incrémenter le compteur.",
+      "swipeable-list-item": "Balayez une ligne, puis touchez l’action affichée pour archiver ou supprimer l’élément.",
       "table": "Les tableaux comparent des données en lignes et colonnes. Recherchez, sélectionnez, triez et modifiez des paiements fictifs ou ouvrez leurs détails.",
       "collapsible": "Un volet repliable affiche ou masque du contenu associé. Dépliez cet exemple pour modifier un champ, puis refermez-le et rouvrez-le.",
       "refreshable-scroll-view": "Le geste d’actualisation demande du contenu à jour. Tirez vers le bas dans cet exemple pour incrémenter le compteur.",
@@ -939,20 +926,59 @@
       "stacked-carousel": "Un carrousel empilé présente des photos en cartes superposées. Balayez les images pour explorer la pile.",
       "story-list": "Une liste de stories présente des cartes photo à l’horizontale. Balayez cette collection d’exemple.",
       "ios-home-grid": "Une grille photo offre un aperçu compact des images. Touchez une photo pour l’agrandir, puis fermez la vue agrandie.",
-      "google-map": "Explorez une carte Google native. Déplacez et zoomez la carte, touchez le repère et comparez les vues standard et satellite.",
+      "google-map": "Ouvrez Casablanca dans Google Maps.",
       "floating-action": "Une action flottante garde une tâche essentielle à portée de main. Touchez cet exemple pour incrémenter le compteur.",
       "navigation": "Une barre d’onglets change de destination et garde une action centrale accessible. Essayez les onglets et le bouton surélevé.",
+      "dropdown-menu": "Ouvrez le menu pour choisir une action ou afficher les options d’invitation.",
       "popover": "Une fenêtre contextuelle affiche du contenu près de son déclencheur. Ouvrez cet exemple, puis fermez-le pour revenir à la page.",
-      "bottom-sheet": "Une feuille présente une tâche ciblée au-dessus de l’écran actuel. Ouvrez l’exemple et essayez de le fermer.",
+      "bottom-sheet": "Les panneaux présentent du contenu ciblé au-dessus de l’écran actuel. Essayez une bannière, des actions d’en-tête, des puces horizontales et le défilement.",
       "alert": "Une alerte attire l’attention sur un message important. Touchez le bouton pour afficher une alerte d’information.",
+      "toast": "Touchez un bouton pour afficher un message bref.",
       "loading": "Les indicateurs de chargement signalent un travail en cours. Comparez un indicateur d’activité et une progression réglable par curseur.",
       "empty-state": "Un état vide explique l’absence de contenu et propose une suite. Essayez les actions de création, d’import et d’information.",
       "skeleton": "Les squelettes réservent la place du contenu en chargement. Ces espaces statiques représentent une image et deux lignes de texte.",
       "appearance": "Les contrôles d’apparence choisissent le mode clair, sombre ou système. Modifiez la sélection pour enregistrer l’apparence de l’app.",
       "auth": "Un cadre d’authentification organise les écrans de compte avec un titre et un contenu adapté au clavier. Essayez le formulaire de prénom.",
+      "login": "Une page de connexion avec Google ou email et mot de passe.",
+      "register": "Une page d’inscription avec Google ou un formulaire email et mot de passe.",
       "launch-screen": "Un écran de lancement présente l’app pendant sa préparation. Touchez le bouton pour voir l’animation de sortie de la marque.",
+      "onboarding": "Essayez la présentation de l’app en trois étapes.",
       "otp-bottom-sheet": "Une feuille de vérification recueille un code à six chiffres. Ouvrez-la et saisissez 123456 pour essayer la vérification locale.",
       "verification-code-face": "La saisie du code associe six chiffres à un personnage animé. Saisissez 123456 pour réussir ou un autre code pour afficher une erreur."
+    },
+    "timeline": {
+      "placed": "Commande passée",
+      "shipped": "Commande expédiée",
+      "shippedDescription": "Le colis est en route vers votre adresse.",
+      "delivered": "Livré"
+    },
+    "sheets": {
+      "basic": "Panneau simple",
+      "promo": "Panneau avec bannière",
+      "place": "Actions et puces",
+      "hint": "Essayez les bannières, les actions de fermeture et le menu, les puces horizontales et le défilement. Les changements restent dans cet aperçu.",
+      "promoTitle": "Exprimez-vous de nouvelles façons",
+      "promoDescription": "Une bannière, quelques avantages et une action claire.",
+      "promoAction": "Essayer l’offre",
+      "benefitProfile": "À votre image",
+      "benefitProfileHint": "Donnez une touche personnelle à votre profil.",
+      "benefitEmoji": "Plus de façons de réagir",
+      "benefitEmojiHint": "Ajoutez de la personnalité à chaque conversation.",
+      "benefitUpload": "Plus de place",
+      "benefitUploadHint": "Partagez vos fichiers et vos moments préférés.",
+      "placeTitle": "L’adresse du quartier",
+      "placeDescription": "Aperçu local · À 5 minutes",
+      "directions": "Itinéraire",
+      "start": "Démarrer",
+      "share": "Partager",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "more": "Autres actions",
+      "details": "Détails",
+      "detailsHint": "Faites défiler les détails pour atteindre la dernière action.",
+      "finalAction": "Terminer la découverte",
+      "dismissible": "Autoriser la fermeture par glissement et appui à l’extérieur",
+      "actionCount": "Actions effectuées : {{count}}"
     },
     "googleMap": {
       "mapType": "Type de carte",
@@ -990,11 +1016,24 @@
       "import": "Importer un projet",
       "learnMore": "En savoir plus"
     },
+    "overlays": {
+      "open": "Ouvrir",
+      "profile": "Profil",
+      "billing": "Facturation",
+      "keyboardShortcuts": "Raccourcis clavier",
+      "team": "Équipe",
+      "inviteUsers": "Inviter des utilisateurs",
+      "message": "Message",
+      "more": "Plus…",
+      "newTeam": "Nouvelle équipe",
+      "support": "Assistance"
+    },
     "badges": {
       "default": "Badge",
       "secondary": "Secondaire",
       "destructive": "Destructif",
-      "outline": "Contour"
+      "outline": "Contour",
+      "verified": "Vérifié"
     },
     "forms": {
       "examples": "Exemples de formulaires",
@@ -1045,6 +1084,12 @@
         "disabled": "La modification de ce champ est indisponible.",
         "readOnly": "Vous pouvez sélectionner et copier cette référence."
       }
+    },
+    "toast": {
+      "success": "Vos modifications ont été enregistrées.",
+      "warning": "Vous travaillez hors ligne.",
+      "info": "Une nouvelle version est disponible.",
+      "error": "Vos modifications n’ont pas pu être enregistrées. Réessayez."
     },
     "tables": {
       "title": "Paiements",
@@ -1179,6 +1224,8 @@
     "pullToRefresh": "Tirez vers le bas pour actualiser le compteur.",
     "notFound": "Ce composant est introuvable.",
     "names": {
+      "timeline": "Chronologie",
+      "charts": "Graphiques",
       "button": "Bouton",
       "checkbox": "Case à cocher",
       "chip": "Puce",
@@ -1199,6 +1246,7 @@
       "page": "Page",
       "list": "Liste",
       "list-item": "Élément de liste",
+      "swipeable-list-item": "Élément de liste à balayer",
       "table": "Tableau",
       "collapsible": "Section dépliable",
       "refreshable-scroll-view": "Actualisation par glissement",
@@ -1209,17 +1257,116 @@
       "google-map": "Google Maps",
       "floating-action": "Action flottante",
       "navigation": "Barre de navigation",
+      "dropdown-menu": "Menu déroulant",
       "popover": "Fenêtre contextuelle",
       "bottom-sheet": "Panneau inférieur",
       "alert": "Alerte",
+      "toast": "Notification éphémère",
       "loading": "Chargement",
       "empty-state": "État vide",
       "skeleton": "Squelette",
       "appearance": "Apparence",
       "auth": "Cadre d’authentification",
+      "login": "Connexion",
+      "register": "Inscription",
       "launch-screen": "Écran de lancement",
+      "onboarding": "Visite guidée",
       "otp-bottom-sheet": "Panneau de vérification",
       "verification-code-face": "Visage de vérification"
+    }
+  },
+  "charts": {
+    "showValues": "Afficher les valeurs dans les graphiques",
+    "open": "Ouverture",
+    "close": "Clôture",
+    "low": "Plus bas",
+    "high": "Plus haut",
+    "positive": "Hausse",
+    "negative": "Baisse",
+    "neutral": "Stable",
+    "title": "Galerie de graphiques",
+    "intro": "Explorez 15 variantes de graphiques. Modifiez les données et le style pour comparer les résultats.",
+    "sampleData": "Données de démonstration",
+    "customize": "Personnaliser les graphiques",
+    "dataControls": "Variables des données",
+    "styleControls": "Apparence",
+    "seriesControls": "Séries et disposition",
+    "pointCount": "Échantillons",
+    "baseline": "Niveau de base",
+    "variation": "Variation",
+    "regenerate": "Générer de nouvelles données",
+    "reset": "Tout réinitialiser",
+    "palette": "Palette de couleurs",
+    "palettes": {
+      "theme": "Thème",
+      "ocean": "Océan",
+      "sunset": "Coucher de soleil"
+    },
+    "curve": "Courbe des lignes",
+    "curves": {
+      "linear": "Droite",
+      "natural": "Lissée",
+      "stepAfter": "En escalier"
+    },
+    "strokeWidth": "Épaisseur du trait",
+    "opacity": "Opacité du remplissage",
+    "barWidth": "Largeur des barres",
+    "rounded": "Barres arrondies",
+    "innerRadius": "Trou de l’anneau",
+    "showGrid": "Afficher la grille",
+    "showAxes": "Afficher les axes",
+    "showPoints": "Afficher les points",
+    "animated": "Animer les changements",
+    "animationsHint": "Les animations suivent votre préférence de mouvement et se mettent en pause lorsque cet écran est inactif.",
+    "pointCountValue": "{{count}} échantillons",
+    "percent": "{{value}} %",
+    "points": "{{value}} pt",
+    "series": {
+      "primary": "Principale",
+      "secondary": "Secondaire",
+      "tertiary": "Tertiaire"
+    },
+    "summary": "Dernière {{latest}} · Min. {{min}} · Max. {{max}}",
+    "accessibility": "{{chart}}. {{count}} échantillons. Dernière valeur {{latest}}. Minimum {{min}}. Maximum {{max}}.",
+    "dataPreview": "Voir les valeurs des échantillons",
+    "sample": "Échantillon",
+    "value": "Valeur",
+    "secondaryValue": "Secondaire",
+    "tertiaryValue": "Tertiaire",
+    "empty": "Aucun échantillon à afficher",
+    "kinds": {
+      "line": "Courbe",
+      "multi-line": "Courbes multiples",
+      "area": "Aire",
+      "stacked-area": "Aires empilées",
+      "range-area": "Aire d’intervalle",
+      "bar": "Barres",
+      "grouped-bar": "Barres groupées",
+      "stacked-bar": "Barres empilées",
+      "horizontal-bar": "Barres horizontales",
+      "horizontal-grouped-bar": "Barres horizontales groupées",
+      "horizontal-stacked-bar": "Barres horizontales empilées",
+      "scatter": "Nuage de points",
+      "candlestick": "Chandeliers",
+      "pie": "Secteurs",
+      "donut": "Anneau"
+    },
+    "descriptions": {
+      "line": "Suivez les variations entre les échantillons.",
+      "multi-line": "Comparez trois séries sur une même échelle.",
+      "area": "Remplissez l’espace sous une série.",
+      "stacked-area": "Voyez comment trois séries contribuent à un total.",
+      "range-area": "Affichez la bande entre les valeurs basse et haute de chaque échantillon.",
+      "bar": "Comparez les valeurs de chaque échantillon.",
+      "grouped-bar": "Comparez les séries côte à côte.",
+      "stacked-bar": "Comparez les totaux et leur composition.",
+      "horizontal-bar": "Lisez les valeurs sur une échelle horizontale.",
+      "horizontal-grouped-bar": "Comparez trois séries en groupes horizontaux.",
+      "horizontal-stacked-bar": "Affichez des totaux horizontaux répartis par série.",
+      "scatter": "Comparez des observations individuelles.",
+      "candlestick": "Examinez les valeurs d’ouverture, haute, basse et de clôture.",
+      "pie": "Comparez la part de chaque échantillon dans le total.",
+      "donut": "Comparez les parts avec un centre réglable."
     }
   }
 }

@@ -57,12 +57,14 @@ export function PageScreen({
 }: Readonly<PageScreenProps>) {
   const scheme = useColorScheme(colorScheme);
   const goBack = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')));
+  // The native refresh indicator starts at the viewport's top edge.
+  const headerMode = scrollable && onRefresh ? 'fixed' : 'scroll';
   return (
     <PageFrame
       title={title}
       onBack={!showBack ? undefined : goBack}
       colorScheme={scheme}
-      headerMode="scroll"
+      headerMode={headerMode}
     >
       <PageContent
         description={description}

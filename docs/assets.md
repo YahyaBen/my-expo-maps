@@ -1,7 +1,7 @@
 # Bundled assets
 
-Each brand manifest selects `presentation.headingFont` and
-`presentation.launchArtwork`. The public metadata in
+`app.presentation` in `config/app.js` selects `headingFont` and
+`launchArtwork`. The public metadata in
 [`config/brand-assets.json`](../config/brand-assets.json) describes registered
 files, platform font names and supported languages. Config resolution validates
 the selected IDs and files. [`src/config/brand-assets.ts`](../src/config/brand-assets.ts)
@@ -11,7 +11,13 @@ or full brand manifests.
 
 | Brand      | Heading font             | Registered launch artwork | Launch mode |
 | ---------- | ------------------------ | ------------------------- | ----------- |
-| `template` | Native system typography | `et`                      | Branded     |
+| `template` | Native system typography | `hyrkul`                  | Branded     |
+
+The native splash displays `assets/images/hyrkul-h.png`, rendered from the
+opening frame of `assets/animations/hyrkul-reveal__yes.lottie`. Both assets have
+transparent backgrounds. The launch screen plays the HYRKUL reveal once and
+uses the active theme behind it. The native splash uses the UX Template light
+and dark backgrounds from `config/app.js`.
 
 `assets/animations/ET.lottie` is the source artwork. Its native exports,
 `ET-light.lottie` and `ET-dark.lottie`, use outlined letters from its embedded
@@ -24,33 +30,23 @@ appearance. The registry validates both files and imports them statically.
 A brand selects them with `presentation.launch: "branded"` and
 `presentation.launchArtwork: "et"`.
 
-The Maps Carburant FR app icons use a fuel pump inside a map pin. The 1024×1024
-PNG artwork lives in `assets/AppIcon-{Dark,Light,Red}.icon/Assets/icon.png`.
-Native app/adaptive icons and the native splash are
-separate manifest fields; changing in-app artwork does not update those assets.
+The `templateIcon` launch artwork uses the Expo-front Layers SVG for the
+resolved appearance. Native launcher and splash artwork have their own fields
+in `config/app.js`.
 
-The App Icon page is removed. The brand manifest retains Dark, Light and Red
-alternate artwork and padded Android foregrounds; `app.config.js` declares the
-Light and Red native resources through `expo-awesome-app-icon`. All three use the
-same EU Reflex Blue (`#003399`) map pin with a white fuel pump. The French flag
-fills only the pump's upper display, using equal vertical blue, white and red
-bands; the small bottom detail is gray. The flag's reference palette is Bleu
-France (`#000091`), white (`#FFFFFF`) and Rouge Marianne (`#E1000F`) from the
-[French state graphic charter](https://www.culture.gouv.fr/Media/medias-creation-rapide/charte_graphique_de_letat.pdf).
-The marker's blue follows the [EU emblem color specification](https://eur-lex.europa.eu/eli/reg_impl/2022/129/2024-01-29/eng).
-Dark uses a midnight navy background, Light uses pure white, and Red uses a
-shaded deep red. Android foreground PNGs contain only the emblem on transparency,
-padded to keep the visible mark inside the central safe area. Each choice's
-background color is declared in the brand manifest; the alternate colors flow
-through `lightIconBackgroundColor` and `redIconBackgroundColor`.
+The App Icon picker offers light and dark versions of the Expo-front, React-front
+and JavaScript-front Layers artwork. Expo Dark is the native default. The picker
+loads the source SVGs from `assets/images/`. Native builds use matching square
+PNG renders and padded Android adaptive foregrounds from `assets/app-icons/`.
+`app.config.js` registers the alternates through `expo-awesome-app-icon`.
+Existing launcher alias IDs are retained across binary updates.
+The picker only enables choices bundled into the installed native build.
+Apply switches the icon immediately on iOS. On Android, Apply saves the choice
+and switches the launcher icon after the app goes into the background. The picker
+shows the pending status and checks the installed icon when the app returns.
+Applying the installed icon cancels a pending change.
 Adding an icon requires a new native build and app version under the current
 `appVersion` runtime policy; it cannot be delivered as a launcher icon through OTA.
-
-When switching brands or build variants in a local Android project, select the
-intended `APP_BRAND` and `APP_VARIANT`, then run
-`npx expo prebuild --platform android --no-install --clean` before rebuilding.
-The icon plugin only replaces launcher aliases for the current package; a clean
-prebuild prevents aliases from an earlier variant from creating duplicate icons.
 
 ## Fonts
 
@@ -93,13 +89,13 @@ language requires a font with appropriate glyphs and native readability checks.
 
 ## Change or add artwork and fonts
 
-1. Select an existing asset ID in the brand manifest when possible. A new brand
+1. Select an existing asset ID in `config/app.js` when possible. A new brand
    using registered assets needs no screen edits.
 2. For a new asset, add its bundled file and metadata, then add a literal import
    or `require` to the native registry. Its typed keys must match the metadata.
    Never construct `require(manifestPath)` dynamically. The current launch
    renderer supports Lottie and image assets.
-3. Restart Metro with the intended `APP_BRAND`/`APP_VARIANT`; selection is fixed
+3. Restart Metro with the intended `APP_VARIANT` (or the default in `config/app.js`); selection is fixed
    for that app run. Changes to embedded fonts, font plugin configuration, native
    identity, icons or native splash require a matching native build. An OTA
    update cannot replace those native settings.

@@ -25,5 +25,6 @@ jobs:
         with:
           node-version: '22.18.0'
           cache: npm
+      - run: npm install --global "npm@$(node -p "require('./package.json').devEngines.packageManager.version")"
       - run: npm ci
       - run: npm run check

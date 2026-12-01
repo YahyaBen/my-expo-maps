@@ -39,29 +39,9 @@ prompt and Settings; standalone component previews do not start update work.
 
 The EAS CLI configured the `appVersion` runtime policy and build-profile channels
 in `app.json` / `eas.json`. `app.config.js` derives the update URL from the selected
-brand's existing `eas.projectId`. **Increase `expo.version` before making a build
+app's `app.eas.projectId` in `config/app.js`. **Increase `app.version` in that file before making a build
 with different native code or native configuration.** Builds sharing an app version
 must have compatible native code. An OTA update cannot add native modules.
-
-For local Android Studio/Xcode release builds, `app.config.js` also sets
-`updates.requestHeaders['expo-channel-name']` from `APP_VARIANT`. On EAS, the
-selected build profile's explicit channel takes precedence. Regenerate native
-configuration after changing that header and install a new release binary; an
-OTA cannot add a missing channel header to an existing installation.
-
-For a local Android production build in PowerShell:
-
-```powershell
-$env:APP_BRAND = 'template'
-$env:APP_VARIANT = 'production'
-npx expo prebuild --platform android --no-install --no-clean
-```
-
-Sync Gradle, build a signed **release** APK in Android Studio and install it with
-the same signing key as the existing app. Debug/Metro builds do not exercise the
-app's OTA prompt. To test the popup, publish a fresh compatible OTA after creating
-the release build, then use **Settings → Check for updates**. A change already
-embedded in that build does not prove remote-update delivery.
 
 `updates.checkAutomatically: ON_ERROR_RECOVERY` keeps ordinary checks with the
 post-launch controller and preserves Expo's native recovery checks. The app does
@@ -73,7 +53,8 @@ Publish through EAS after building and installing a matching release binary:
 npx eas-cli@latest update --channel preview --environment preview --message "Describe the change"
 ```
 
-Use the matching `APP_BRAND` / `APP_VARIANT` when publishing; preview builds use
+Use the matching `APP_VARIANT` when publishing (or set `variant` in `config/app.js`);
+an update channel does not select the app variant. Preview builds use
 `preview`, production builds use `production`. Keep runtime version, environment,
 project and channel aligned. Publishing affects installed apps; verify a preview
 before choosing a production publication.
@@ -88,10 +69,12 @@ newer installed binary to equal the public version. Settings reads the installed
 version/build from `expo-application`, rather than an OTA manifest.
 
 Store checks run only in production builds with the native module present.
-Development and preview identities have different suffixes and do not check the
-production listing. Imports are deferred so older clients without the module do
-not crash. A missing iOS listing is an unsuccessful check. Android requires a
-Google Play installation and an account eligible for the release.
+The installed build's update channel identifies production even after an OTA
+changes the manifest. Builds without a channel use the configured app variant.
+Development and preview builds skip store checks. Imports are deferred so older
+clients without the module do not crash. A missing iOS listing is an unsuccessful
+check. Android requires a Google Play installation and an account eligible for
+the release.
 
 The package uses the installed bundle ID for iOS lookup, defaulting to the US
 storefront. For an app published elsewhere, set `AppStoreCountry` in
@@ -117,7 +100,8 @@ Metro reloads and an OTA publication cannot apply those native changes.
   blocked dismissal, restart, next cold launch, offline retry and rollback.
 - With production store identities, verify a current release and an older
   installed release. Use a Play testing track/account eligible for the newer
-  version; a sideloaded preview APK does not validate Play update availability.
+  version. Apply a compatible OTA before checking for the Play release. Verify
+  the update prompt appears and starts the Play flow without clearing app data.
 - Check blocked swipe/backdrop/Android Back dismissal, native StoreKit/Play
   presentation and cancellation, duplicate taps, interrupted
   downloads, large text and English/French/Arabic layouts on both platforms.

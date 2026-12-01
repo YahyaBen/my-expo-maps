@@ -1,6 +1,12 @@
 This is an Expo/React Native application for iOS and Android. Prioritize native
 behavior, performance and compatibility across both platforms.
 
+## Reply style
+
+- Read and apply [Caveman](.agents/skills/caveman/SKILL.md) by default in every chat.
+- Honor `stop caveman` or `normal mode` for the rest of that chat unless the user
+  re-enables Caveman.
+
 ## Simplicity and performance
 
 - Keep it simple: use the smallest clear implementation and reuse existing owners.
@@ -11,6 +17,17 @@ behavior, performance and compatibility across both platforms.
   template free of automated test suites; use static checks and native verification.
 - Measure before optimizing. Do not add speculative memoization or caching, or
   claim device performance gains from source inspection or bundle size alone.
+- Apply [Ponytail](https://github.com/DietrichGebert/ponytail) within this project's
+  native UI, architecture and measured-performance constraints. Its verification
+  guidance uses this project's static checks and manual native verification;
+  do not add automated test suites.
+
+## Codebase navigation
+
+- Read and apply [Graphify](.agents/skills/graphify/SKILL.md) by default for
+  codebase work in every chat; no explicit `$graphify` invocation is needed.
+- Query the graph before source searches. Follow the skill's local code-only
+  build and refresh workflow, then verify relevant findings against current source.
 
 ## Skills and documentation
 
@@ -22,6 +39,18 @@ behavior, performance and compatibility across both platforms.
   Do not add per-component READMEs or chain skills through links to other skills.
 - Use [the documentation index](docs/index.md) for project guides and follow
   [documentation ownership](docs/documentation.md) when editing guidance.
+
+## Multi-agent work
+
+- For tasks with independent parts, delegate bounded work in parallel to the
+  project agents in `.codex/agents/`. Keep small or tightly coupled tasks with
+  the main agent. See [agent setup](docs/codex-agents.md) for roles and usage.
+- Give each agent a concrete outcome and explicit file ownership before edits.
+  Do not assign overlapping writes; coordinate shared contracts and files through
+  the main agent. Preserve existing uncommitted work.
+- Each agent follows these rules and selects relevant skills from `docs/skills.md`.
+  The main agent integrates results, reviews the combined diff and runs final
+  verification. Agent definitions do not start background work on their own.
 
 ## Expo APIs
 
@@ -50,6 +79,9 @@ report native-device, live-backend and static verification separately.
 
 ## Navigation and native builds
 
+- When a task requests or requires a local Android release build, read and execute
+  the [local Android build runbook](docs/local-android-build.md). Report the build
+  result or the specific prerequisite that blocked it.
 - Use Expo Router. Keep screens/navigators in `src/app/` and reusable code outside
   it. Import `Link`, `router` and `useLocalSearchParams` from `expo-router`.
 - Configure generated native behavior through `app.json` and config plugins;

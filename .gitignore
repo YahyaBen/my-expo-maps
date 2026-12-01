@@ -7,14 +7,28 @@ node_modules/
 .expo/
 dist/
 web-build/
+/output/
 expo-env.d.ts
 
-# Native
-.kotlin/
+# Native build outputs and caches
 .cxx/
+.gradle/
+.kotlin/
+/modules/*/android/build/
+/modules/*/ios/build/
+*.aab
+*.apk
+*.apks
+*.idsig
+*.hprof
+
+# Local signing credentials
+/credentials/
 /credentials.json
+/.aws/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
@@ -33,7 +47,9 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -41,6 +57,9 @@ yarn-error.*
 # SonarQube scanner output
 .scannerwork/
 .sonarqube-local/
+
+# Graphify generated graphs and caches
+/graphify-out/
 
 # generated native folders
 /ios

@@ -1,3 +1,5 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { PermissionStatus } from 'expo';
 import { Camera } from 'expo-camera';
 import * as Location from 'expo-location';
 import {
@@ -20,66 +22,76 @@ export type DevicePermission = {
   canAskAgain: boolean;
 };
 
+const devicePermissions = {
+  notifications: { get: getNotificationPermission, request: requestNotificationPermission },
+  camera: { get: Camera.getCameraPermissionsAsync, request: Camera.requestCameraPermissionsAsync },
+  microphone: {
+    get: Camera.getMicrophonePermissionsAsync,
+    request: Camera.requestMicrophonePermissionsAsync,
+  },
+  location: {
+    get: Location.getForegroundPermissionsAsync,
+    request: Location.requestForegroundPermissionsAsync,
+  },
+};
+
+const ANDROID_NOTIFICATION_REQUESTED_KEY = 'appAndroidNotificationPermissionRequested';
+let notificationPermissionRequest: Promise<DevicePermission> | undefined;
+
 export async function getDevicePermission(kind: SystemPermission): Promise<DevicePermission> {
-  switch (kind) {
-    case 'camera':
-      return Camera.getCameraPermissionsAsync();
-    case 'microphone':
-      return Camera.getMicrophonePermissionsAsync();
-    case 'location':
-      return Location.getForegroundPermissionsAsync();
-    case 'notifications':
-      return notificationPermission(await getPermissionsAsync());
-  }
+  return devicePermissions[kind].get();
 }
 
-function notificationPermission(permission: NotificationPermissionsStatus) {
+function normalizeNotificationPermission(permission: NotificationPermissionsStatus) {
   const status = permission.ios?.status;
-  const limited =
-    status === IosAuthorizationStatus.PROVISIONAL || status === IosAuthorizationStatus.EPHEMERAL;
+  if (status === undefined) return permission;
+
   return {
     ...permission,
-    granted: permission.ios
-      ? status === IosAuthorizationStatus.AUTHORIZED || limited
-      : permission.granted,
+    granted:
+      status === IosAuthorizationStatus.AUTHORIZED ||
+      status === IosAuthorizationStatus.PROVISIONAL ||
+      status === IosAuthorizationStatus.EPHEMERAL,
   };
 }
 
-async function requestNotificationPermission() {
-  return notificationPermission(
-    await requestPermissionsAsync({
-      ios: { allowAlert: true, allowBadge: true, allowSound: true },
-    }),
+export async function getNotificationPermission() {
+  const current = normalizeNotificationPermission(await getPermissionsAsync());
+  if (Platform.OS !== 'android' || current.granted || !current.canAskAgain) return current;
+
+  // Expo reports denied on Android 13+ even before the first permission request.
+  const requested = await AsyncStorage.getItem(ANDROID_NOTIFICATION_REQUESTED_KEY).catch(
+    () => undefined,
   );
+  return {
+    ...current,
+    status: requested === null ? PermissionStatus.UNDETERMINED : PermissionStatus.DENIED,
+  };
 }
 
-/** Read fresh permission on each app entry without automatically opening settings. */
-export async function requestNotificationPermissionOnEntry(): Promise<DevicePermission> {
-  const current = await getDevicePermission('notifications');
-  if (current.granted || !current.canAskAgain) return current;
-  await ensureNotificationChannel();
-  return requestNotificationPermission();
+export function requestNotificationPermission() {
+  notificationPermissionRequest ??= (async () => {
+    await ensureNotificationChannel();
+    const permission = await requestPermissionsAsync();
+    if (Platform.OS === 'android') {
+      await AsyncStorage.setItem(ANDROID_NOTIFICATION_REQUESTED_KEY, 'true').catch(() => {});
+    }
+    return normalizeNotificationPermission(permission);
+  })().finally(() => {
+    notificationPermissionRequest = undefined;
+  });
+  return notificationPermissionRequest;
 }
 
 /** Invoke only after a user action, and never request background location. */
 export async function requestDevicePermission(kind: SystemPermission): Promise<DevicePermission> {
-  if (kind === 'notifications') await ensureNotificationChannel();
   const current = await getDevicePermission(kind);
   if (current.granted) return current;
   if (!current.canAskAgain) {
     await Linking.openSettings();
     return current;
   }
-  switch (kind) {
-    case 'camera':
-      return Camera.requestCameraPermissionsAsync();
-    case 'microphone':
-      return Camera.requestMicrophonePermissionsAsync();
-    case 'location':
-      return Location.requestForegroundPermissionsAsync();
-    case 'notifications':
-      return requestNotificationPermission();
-  }
+  return devicePermissions[kind].request();
 }
 
 /** Feature entry points must respect saved app opt-outs before touching native APIs. */

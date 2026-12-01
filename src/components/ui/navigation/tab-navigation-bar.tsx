@@ -1,5 +1,4 @@
 import { Column, Row } from '@expo/ui';
-import { LinearGradient } from 'expo-linear-gradient';
 import type { Ref } from 'react';
 import { Icon, type IconName } from '../icon/icon';
 import { StyleSheet, View, type ViewInstance } from 'react-native';
@@ -134,45 +133,13 @@ export function TabNavigationBar({
         visibilityStyle,
       ]}
     >
-      {colors.tabBarGradientStart !== undefined &&
-      colors.tabBarBackground !== undefined &&
-      colors.tabBarGradientEnd !== undefined ? (
-        <LinearGradient
-          testID="tab-dock-surface"
-          pointerEvents="none"
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          colors={[colors.tabBarGradientStart, colors.tabBarBackground, colors.tabBarGradientEnd]}
-          locations={[0, 0.55, 1]}
-          start={{ x: direction === 'rightToLeft' ? 1 : 0, y: 0 }}
-          end={{ x: direction === 'rightToLeft' ? 0 : 1, y: 1 }}
-          style={dockStyle}
-        >
-          {colors.tabBarHighlightClear !== undefined && colors.tabBarHighlight !== undefined ? (
-            <LinearGradient
-              testID="tab-dock-highlight"
-              pointerEvents="none"
-              colors={[
-                colors.tabBarHighlightClear,
-                colors.tabBarHighlight,
-                colors.tabBarHighlightClear,
-              ]}
-              locations={[0, 0.5, 1]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: 1,
-              }}
-            />
-          ) : null}
-        </LinearGradient>
-      ) : (
-        <View testID="tab-dock-surface" pointerEvents="none" style={dockStyle} />
-      )}
+      <View
+        testID="tab-dock-surface"
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={dockStyle}
+      />
       <View
         ref={appearanceOriginRef}
         collapsable={false}

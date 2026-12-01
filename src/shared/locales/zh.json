@@ -1,4 +1,22 @@
 {
+  "onboarding": {
+    "step": "第 {{current}} 步，共 {{total}} 步",
+    "skip": "跳过",
+    "next": "继续",
+    "start": "开始使用",
+    "discover": {
+      "title": "找到你的起点",
+      "description": "探索可用于下一个 iOS 或 Android 应用的原生界面和设计模式。"
+    },
+    "appearance": {
+      "title": "打造你的专属风格",
+      "description": "在设置中试用不同的主题，切换浅色和深色模式，并选择显示语言。"
+    },
+    "components": {
+      "title": "开始构建应用",
+      "description": "在「组件」中浏览按钮、表单、列表等可交互示例。"
+    }
+  },
   "discover": {
     "title": "发现",
     "eyebrow": "原生应用模板",
@@ -251,20 +269,33 @@
     "confirmRequired": "请确认密码。",
     "passwordMismatch": "两次输入的密码不一致。",
     "recoveryCodeInvalid": "请输入六位重置码。",
-    "emailPlaceholder": "you@example.com"
+    "emailPlaceholder": "you@example.com",
+    "signInUnavailable": "此登录方式暂不可用，请稍后重试。",
+    "exploreComponents": "浏览组件",
+    "resendAvailableAt": "你可以在 {{time}} 请求新的验证码。",
+    "restoringSession": "正在准备你的账户。",
+    "demoHomeTitle": "首页",
+    "greeting": "你好，{{name}}。",
+    "demoCardTitle": "打造你的专属空间",
+    "demoDescription": "这是一个示例首页。未来的控制面板和账户功能将在这里显示。",
+    "signOut": "退出登录"
   },
   "settings": {
+    "themeTransition": "主题切换动画",
+    "transitions": {
+      "circular": "圆形扩散",
+      "xbox": "Xbox 开场"
+    },
     "tab": "设置",
     "title": "应用设置",
     "appearance": "外观",
     "appIcon": "应用图标",
-    "appIconRed": "红色",
     "appIconHint": "滑动选择图标，然后点按“应用”。",
     "appIconApply": "应用",
     "appIconCurrent": "这是你当前的图标。",
     "appIconUnavailable": "暂时无法更改应用图标。",
     "appIconFailed": "无法更改应用图标，请重试。",
-    "appIconPending": "上次更改仍在处理中。点按“应用”以重试。",
+    "appIconPending": "离开应用后，图标会更换。",
     "socialNotifications": "社交通知",
     "chat": "聊天",
     "chatDescription": "私信、群聊消息和群聊邀请。",
@@ -312,6 +343,7 @@
       "location": "使用位置",
       "haptics": "触感反馈",
       "notificationsHint": "前往设备设置，关闭通知或撤销系统访问权限。",
+      "notificationsReminder": "请在设备设置中开启此应用的通知。",
       "requestFailed": "无法更新权限，请检查设备设置后重试。",
       "settingsFailed": "无法打开设备设置，请手动打开以更改权限。",
       "saveFailed": "无法恢复或保存设备偏好设置，应用重启后可能丢失这些更改。",
@@ -840,6 +872,14 @@
     "noComponents": "未找到组件。"
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "项目 {{number}}",
+      "archive": "归档",
+      "delete": "删除",
+      "archived": "项目已归档。",
+      "deleted": "项目已删除。",
+      "reset": "重置列表"
+    },
     "browseCategories": "探索原生界面组件和应用流程。选择一个类别，了解各个组件的用途并试用示例。",
     "categoryCount": "组件数：{{count}}",
     "categoryDescriptions": {
@@ -852,6 +892,8 @@
       "flows": "外观控件、身份验证布局、启动屏和验证码，支持常见应用流程。"
     },
     "descriptions": {
+      "timeline": "在纵向时间线上按顺序展示事件。",
+      "charts": "通过交互式数据和样式控件探索各种图表。",
       "button": "按钮用于触发操作。比较 Google 账户按钮、语义颜色、视觉样式和尺寸。",
       "checkbox": "复选框用于选中或取消独立选项。切换此示例以体验两种状态。",
       "chip": "标签片以紧凑方式呈现选项和操作。试用筛选、单选、可移除标签和建议。",
@@ -872,6 +914,7 @@
       "page": "页面为内容提供一致的框架、页头和间距。探索此标题、文本和占位元素布局。",
       "list": "列表在原生滚动容器中呈现各行。浏览示例组件，点按某行即可打开。",
       "list-item": "列表项将标题、辅助文本和图标组合在一个可点按的行中。点按以更新计数。",
+      "swipeable-list-item": "滑动列表项，然后轻点显示的操作以归档或删除该项。",
       "table": "表格按行列比较结构化数据。搜索、选择、排序和更新示例付款，或打开其详情。",
       "collapsible": "折叠区显示或隐藏相关内容。展开此示例以编辑输入框，再关闭并重新打开。",
       "refreshable-scroll-view": "下拉刷新让用户请求最新内容。在此示例中下拉以更新操作计数。",
@@ -879,20 +922,59 @@
       "stacked-carousel": "堆叠轮播以重叠卡片呈现照片。滑动浏览示例图片以探索卡片堆叠。",
       "story-list": "故事列表横向展示照片卡片。滑动浏览这组示例照片。",
       "ios-home-grid": "照片网格以紧凑方式展示图片概览。点按照片以展开，再关闭展开视图。",
-      "google-map": "探索原生 Google 地图。平移、缩放、点按示例标记，并比较标准与卫星视图。",
+      "google-map": "在 Google 地图中打开卡萨布兰卡。",
       "floating-action": "悬浮操作让关键任务触手可及。点按此示例以更新计数。",
       "navigation": "标签栏用于切换主要页面，并保留中央操作入口。试用标签和凸起按钮。",
+      "dropdown-menu": "打开菜单可选择操作或展开邀请选项。",
       "popover": "弹出框在触发控件旁显示相关内容。打开此示例，再关闭以返回页面。",
-      "bottom-sheet": "底部面板在当前页面上方呈现专注的任务。打开示例面板，并尝试关闭。",
+      "bottom-sheet": "底部面板在当前页面上方显示重点内容。试用横幅、自定义标题操作、横向标签和滚动。",
       "alert": "提醒用于突出重要信息。点按按钮以显示一条信息提醒。",
+      "toast": "点按按钮即可显示一条简短消息。",
       "loading": "加载指示器表示工作正在进行。比较活动指示器和由滑块控制的进度。",
       "empty-state": "空状态解释缺少内容的原因，并提供下一步操作。试用创建、导入和了解更多的示例操作。",
       "skeleton": "骨架屏在加载内容时预留空间。这些静态占位元素代表一张图片和两行文本。",
       "appearance": "外观控件用于选择浅色、深色或跟随系统。更改选项可更新应用保存的外观。",
       "auth": "身份验证框架通过标题和适应键盘的内容组织账户页面。试用示例姓名表单。",
+      "login": "使用 Google 或电子邮箱和密码登录的页面。",
+      "register": "使用 Google 或电子邮箱和密码表单注册的页面。",
       "launch-screen": "启动屏在应用准备就绪前展示品牌。点按以预览品牌退出动画。",
+      "onboarding": "体验三步应用导览。",
       "otp-bottom-sheet": "验证面板用于输入六位验证码。打开后输入 123456 以试用本地验证。",
       "verification-code-face": "验证码输入搭配动画角色。输入 123456 显示成功，输入其他验证码显示错误。"
+    },
+    "timeline": {
+      "placed": "已下单",
+      "shipped": "已发货",
+      "shippedDescription": "包裹正在送往收货地址。",
+      "delivered": "已送达"
+    },
+    "sheets": {
+      "basic": "基础面板",
+      "promo": "横幅面板",
+      "place": "操作和标签",
+      "hint": "试用横幅、关闭按钮、更多操作、横向标签和滚动。更改仅保留在此预览中。",
+      "promoTitle": "解锁更多表达自我的方式",
+      "promoDescription": "一张横幅、几项亮点和一个明确的操作。",
+      "promoAction": "试用优惠",
+      "benefitProfile": "展现你的风格",
+      "benefitProfileHint": "为个人资料增添专属风格。",
+      "benefitEmoji": "更多互动方式",
+      "benefitEmojiHint": "让每次对话更有个性。",
+      "benefitUpload": "容纳更多精彩",
+      "benefitUploadHint": "分享喜爱的文件和美好时刻。",
+      "placeTitle": "街区好去处",
+      "placeDescription": "本地预览 · 5 分钟路程",
+      "directions": "路线",
+      "start": "开始",
+      "share": "分享",
+      "save": "保存",
+      "saved": "已保存",
+      "more": "更多操作",
+      "details": "详情",
+      "detailsHint": "滚动浏览详情，找到最后一个操作。",
+      "finalAction": "完成浏览",
+      "dismissible": "允许滑动或点按外部关闭",
+      "actionCount": "已执行操作：{{count}}"
     },
     "googleMap": {
       "mapType": "地图类型",
@@ -930,11 +1012,24 @@
       "import": "导入项目",
       "learnMore": "了解更多"
     },
+    "overlays": {
+      "open": "打开",
+      "profile": "个人资料",
+      "billing": "账单",
+      "keyboardShortcuts": "键盘快捷键",
+      "team": "团队",
+      "inviteUsers": "邀请用户",
+      "message": "消息",
+      "more": "更多…",
+      "newTeam": "新建团队",
+      "support": "支持"
+    },
     "badges": {
       "default": "徽章",
       "secondary": "次要",
       "destructive": "危险",
-      "outline": "轮廓"
+      "outline": "轮廓",
+      "verified": "已验证"
     },
     "forms": {
       "examples": "表单示例",
@@ -985,6 +1080,12 @@
         "disabled": "此输入框不可编辑。",
         "readOnly": "你可以选择并复制此参考信息。"
       }
+    },
+    "toast": {
+      "success": "更改已保存。",
+      "warning": "你正在离线操作。",
+      "info": "有新版本可用。",
+      "error": "无法保存更改。请重试。"
     },
     "tables": {
       "title": "付款",
@@ -1119,6 +1220,8 @@
     "pullToRefresh": "下拉以刷新操作计数。",
     "notFound": "找不到此组件。",
     "names": {
+      "timeline": "时间线",
+      "charts": "图表",
       "button": "按钮",
       "checkbox": "复选框",
       "chip": "标签片",
@@ -1139,6 +1242,7 @@
       "page": "页面",
       "list": "列表",
       "list-item": "列表项",
+      "swipeable-list-item": "可滑动列表项",
       "table": "表格",
       "collapsible": "折叠区",
       "refreshable-scroll-view": "下拉刷新",
@@ -1149,17 +1253,116 @@
       "google-map": "Google 地图",
       "floating-action": "悬浮操作",
       "navigation": "导航栏",
+      "dropdown-menu": "下拉菜单",
       "popover": "弹出框",
       "bottom-sheet": "底部面板",
       "alert": "提醒",
+      "toast": "轻提示",
       "loading": "加载",
       "empty-state": "空状态",
       "skeleton": "骨架屏",
       "appearance": "外观",
       "auth": "身份验证框架",
+      "login": "登录",
+      "register": "注册",
       "launch-screen": "启动屏",
+      "onboarding": "应用导览",
       "otp-bottom-sheet": "验证面板",
       "verification-code-face": "验证码表情"
+    }
+  },
+  "charts": {
+    "showValues": "在图表中显示数值",
+    "open": "开盘",
+    "close": "收盘",
+    "low": "最低",
+    "high": "最高",
+    "positive": "上涨",
+    "negative": "下跌",
+    "neutral": "持平",
+    "title": "图表库",
+    "intro": "探索 15 种图表。更改示例数据和样式，比较呈现效果。",
+    "sampleData": "示例数据",
+    "customize": "自定义图表",
+    "dataControls": "数据变量",
+    "styleControls": "外观",
+    "seriesControls": "系列与布局",
+    "pointCount": "样本数",
+    "baseline": "基准值",
+    "variation": "变化幅度",
+    "regenerate": "生成新数据",
+    "reset": "全部重置",
+    "palette": "配色方案",
+    "palettes": {
+      "theme": "主题",
+      "ocean": "海洋",
+      "sunset": "日落"
+    },
+    "curve": "曲线类型",
+    "curves": {
+      "linear": "直线",
+      "natural": "平滑",
+      "stepAfter": "阶梯"
+    },
+    "strokeWidth": "线宽",
+    "opacity": "填充不透明度",
+    "barWidth": "柱宽",
+    "rounded": "圆角柱",
+    "innerRadius": "圆环内孔",
+    "showGrid": "显示网格",
+    "showAxes": "显示坐标轴",
+    "showPoints": "显示数据点",
+    "animated": "启用变化动画",
+    "animationsHint": "动画遵循你的动态效果偏好，并在此屏幕处于非活动状态时暂停。",
+    "pointCountValue": "{{count}} 个样本",
+    "percent": "{{value}}%",
+    "points": "{{value}} 点",
+    "series": {
+      "primary": "主系列",
+      "secondary": "次系列",
+      "tertiary": "第三系列"
+    },
+    "summary": "最新 {{latest}} · 最低 {{min}} · 最高 {{max}}",
+    "accessibility": "{{chart}}。{{count}} 个样本。最新值 {{latest}}。最小值 {{min}}。最大值 {{max}}。",
+    "dataPreview": "查看样本值",
+    "sample": "样本",
+    "value": "数值",
+    "secondaryValue": "次系列",
+    "tertiaryValue": "第三系列",
+    "empty": "暂无图表样本",
+    "kinds": {
+      "line": "折线图",
+      "multi-line": "多折线图",
+      "area": "面积图",
+      "stacked-area": "堆叠面积图",
+      "range-area": "区间面积图",
+      "bar": "柱状图",
+      "grouped-bar": "分组柱状图",
+      "stacked-bar": "堆叠柱状图",
+      "horizontal-bar": "水平条形图",
+      "horizontal-grouped-bar": "水平分组条形图",
+      "horizontal-stacked-bar": "水平堆叠条形图",
+      "scatter": "散点图",
+      "candlestick": "蜡烛图",
+      "pie": "饼图",
+      "donut": "圆环图"
+    },
+    "descriptions": {
+      "line": "查看各样本之间的变化。",
+      "multi-line": "在同一刻度上比较三个系列。",
+      "area": "填充系列曲线下方的区域。",
+      "stacked-area": "查看三个系列对总量的贡献。",
+      "range-area": "显示每个样本的最低值与最高值之间的区间。",
+      "bar": "比较各个样本的数值。",
+      "grouped-bar": "并排比较各系列。",
+      "stacked-bar": "比较总量及其组成。",
+      "horizontal-bar": "沿水平刻度读取样本值。",
+      "horizontal-grouped-bar": "按水平分组比较三个系列。",
+      "horizontal-stacked-bar": "显示按系列划分的水平总量。",
+      "scatter": "比较各个观测值。",
+      "candlestick": "查看开盘价、最高价、最低价和收盘价。",
+      "pie": "比较各样本占整体的比例。",
+      "donut": "通过可调整的中心区域比较各部分占比。"
     }
   }
 }

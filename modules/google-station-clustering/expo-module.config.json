@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["GoogleStationClusteringModule"] },
+  "android": { "modules": ["expo.modules.googlestationclustering.GoogleStationClusteringModule"] }
+}

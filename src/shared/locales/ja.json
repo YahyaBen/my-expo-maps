@@ -1,4 +1,22 @@
 {
+  "onboarding": {
+    "step": "ステップ {{current}} / {{total}}",
+    "skip": "スキップ",
+    "next": "次へ",
+    "start": "はじめる",
+    "discover": {
+      "title": "アプリづくりのヒントを見つける",
+      "description": "次の iOS や Android アプリに活かせるネイティブ画面やデザインパターンを見てみましょう。"
+    },
+    "appearance": {
+      "title": "自分好みにアレンジ",
+      "description": "設定でテーマを試したり、ライトとダークを切り替えたり、表示言語を選んだりできます。"
+    },
+    "components": {
+      "title": "アプリづくりを始める",
+      "description": "コンポーネントでは、ボタン、フォーム、リストなどの実際に動くサンプルを試せます。"
+    }
+  },
   "discover": {
     "title": "見つける",
     "eyebrow": "ネイティブアプリのテンプレート",
@@ -251,20 +269,33 @@
     "confirmRequired": "パスワードを確認してください。",
     "passwordMismatch": "パスワードが一致しません。",
     "recoveryCodeInvalid": "6桁の再設定コードを入力してください。",
-    "emailPlaceholder": "you@example.com"
+    "emailPlaceholder": "you@example.com",
+    "signInUnavailable": "現在、このログイン方法は利用できません。しばらくしてからもう一度お試しください。",
+    "exploreComponents": "コンポーネントを見る",
+    "resendAvailableAt": "{{time}}に新しいコードをリクエストできます。",
+    "restoringSession": "アカウントを準備しています。",
+    "demoHomeTitle": "ホーム",
+    "greeting": "こんにちは、{{name}}さん。",
+    "demoCardTitle": "自分だけのスペースに",
+    "demoDescription": "これはサンプルのホームページです。今後、ダッシュボードやアカウント機能がここに表示されます。",
+    "signOut": "ログアウト"
   },
   "settings": {
+    "themeTransition": "テーマ切り替えアニメーション",
+    "transitions": {
+      "circular": "円形",
+      "xbox": "Xbox イントロ"
+    },
     "tab": "設定",
     "title": "アプリ設定",
     "appearance": "外観",
     "appIcon": "アプリアイコン",
-    "appIconRed": "赤",
     "appIconHint": "スワイプしてアイコンを選び、「適用」をタップしてください。",
     "appIconApply": "適用",
     "appIconCurrent": "現在のアイコンです。",
     "appIconUnavailable": "現在、アイコンを変更できません。",
     "appIconFailed": "アイコンを変更できませんでした。再試行してください。",
-    "appIconPending": "前の変更が保留中です。「適用」で再試行してください。",
+    "appIconPending": "アプリを離れるとアイコンが切り替わります。",
     "socialNotifications": "ソーシャル通知",
     "chat": "チャット",
     "chatDescription": "ダイレクトメッセージ、グループメッセージ、グループへの招待。",
@@ -312,6 +343,7 @@
       "location": "位置情報を使う",
       "haptics": "触覚フィードバック",
       "notificationsHint": "通知の無効化や権限の取り消しは端末設定で行ってください。",
+      "notificationsReminder": "端末の設定でこのアプリの通知をオンにしてください。",
       "requestFailed": "権限を更新できません。端末設定を確認し、再試行してください。",
       "settingsFailed": "端末設定を開けません。手動で開き、権限を変更してください。",
       "saveFailed": "端末の設定を復元または保存できませんでした。再起動すると変更が失われる場合があります。",
@@ -849,6 +881,14 @@
     "noComponents": "コンポーネントが見つかりません。"
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "項目 {{number}}",
+      "archive": "アーカイブ",
+      "delete": "削除",
+      "archived": "項目をアーカイブしました。",
+      "deleted": "項目を削除しました。",
+      "reset": "リストをリセット"
+    },
     "browseCategories": "ネイティブUIとアプリのフローを見てみましょう。カテゴリーを選ぶと、各機能の説明と例を確認できます。",
     "categoryCount": "コンポーネント数：{{count}}",
     "categoryDescriptions": {
@@ -861,6 +901,8 @@
       "flows": "外観設定、認証レイアウト、起動画面、コード確認で一般的なフローを作れます。"
     },
     "descriptions": {
+      "timeline": "イベントを縦のタイムラインに順番に表示します。",
+      "charts": "データとスタイルを操作しながら、さまざまなグラフを確認できます。",
       "button": "ボタンは操作を実行します。Google用のボタン、意味色、スタイル、サイズを比較できます。",
       "checkbox": "チェックボックスは独立した項目を選択・解除します。両方を試せます。",
       "chip": "チップは小さな選択や操作を示します。フィルター、単一選択、削除できるタグ、提案を試せます。",
@@ -881,6 +923,7 @@
       "page": "ページは一貫した枠、ヘッダー、余白を提供します。タイトル、文字、仮表示を確認できます。",
       "list": "リストは標準のスクロール領域に行を表示します。行をタップして例を開けます。",
       "list-item": "項目はタイトル、補助文、アイコンを押せる行にまとめます。タップで回数を更新します。",
+      "swipeable-list-item": "行をスワイプし、表示された操作をタップして項目をアーカイブまたは削除します。",
       "table": "表は行と列でデータを比較します。支払い例の検索、選択、並べ替え、更新、詳細表示を試せます。",
       "collapsible": "開閉領域は関連内容を表示・非表示にします。入力して閉じ、もう一度開いてください。",
       "refreshable-scroll-view": "プル更新で新しい内容を取得します。下に引いて操作回数を更新できます。",
@@ -888,20 +931,59 @@
       "stacked-carousel": "スタックカルーセルは写真を重ねたカードで表示します。スワイプして見られます。",
       "story-list": "ストーリーリストは写真カードを横に並べます。スワイプして見られます。",
       "ios-home-grid": "写真一覧で全体を見渡せます。タップして拡大し、閉じてください。",
-      "google-map": "Googleマップを移動・拡大し、マーカーをタップしてください。通常と航空写真を比較できます。",
+      "google-map": "Google マップでカサブランカを開きます。",
       "floating-action": "フローティング操作で主要な機能にすぐ届きます。タップで回数を更新します。",
       "navigation": "タブバーは主な画面を切り替え、中央操作を保ちます。タブと浮き上がったボタンを試せます。",
+      "dropdown-menu": "メニューを開いて操作を選択したり、招待のオプションを表示したりできます。",
       "popover": "ポップオーバーは起点の横に関連内容を表示します。開き、閉じてページに戻ってください。",
-      "bottom-sheet": "ボトムシートは現在の画面の上で特定の操作を行います。開閉を試せます。",
+      "bottom-sheet": "ボトムシートは現在の画面の上に関連コンテンツを表示します。バナー、カスタムヘッダーのアクション、横並びチップ、スクロールを試せます。",
       "alert": "アラートは大切な情報を伝えます。ボタンで案内を表示します。",
+      "toast": "ボタンを押すと短いメッセージが表示されます。",
       "loading": "読込表示は処理中を伝えます。活動表示とスライダーで制御する進捗を比較できます。",
       "empty-state": "空の状態は内容がないことと次の手順を示します。作成、読み込み、詳細を試せます。",
       "skeleton": "スケルトンは読込中の場所を確保します。静止した仮表示で画像と2行の文字を示します。",
       "appearance": "外観ではライト、ダーク、システムを選べます。保存する外観を変更できます。",
       "auth": "認証フレームは見出しとキーボード対応の内容で画面を構成します。名前のフォームを試せます。",
+      "login": "Google またはメールアドレスとパスワードでログインするページです。",
+      "register": "Google またはメールアドレスとパスワードのフォームで登録するページです。",
       "launch-screen": "起動画面は準備中にアプリを紹介します。タップしてブランドの退出アニメーションを見られます。",
+      "onboarding": "アプリを紹介する3ステップのツアーを試せます。",
       "otp-bottom-sheet": "確認シートは6桁を受け付けます。開いて123456を入力するとローカルで試せます。",
       "verification-code-face": "6桁の入力とキャラクターが連動します。123456で成功、他のコードでエラーになります。"
+    },
+    "timeline": {
+      "placed": "注文受付",
+      "shipped": "発送済み",
+      "shippedDescription": "お届け先に向けて荷物を輸送中です。",
+      "delivered": "配達完了"
+    },
+    "sheets": {
+      "basic": "基本のシート",
+      "promo": "バナー付きシート",
+      "place": "アクションとチップ",
+      "hint": "バナー、閉じるボタン、その他のアクション、横並びチップ、スクロールを試せます。変更はこのプレビュー内にのみ適用されます。",
+      "promoTitle": "自分を表現する方法をもっと自由に",
+      "promoDescription": "バナーといくつかの特典、わかりやすいアクションをひとつ。",
+      "promoAction": "特典を試す",
+      "benefitProfile": "自分らしく",
+      "benefitProfileHint": "プロフィールに自分らしさを加えましょう。",
+      "benefitEmoji": "リアクションをもっと豊かに",
+      "benefitEmojiHint": "すべての会話に個性を添えましょう。",
+      "benefitUpload": "もっと共有できる容量",
+      "benefitUploadHint": "お気に入りのファイルや瞬間を共有しましょう。",
+      "placeTitle": "近所のおすすめスポット",
+      "placeDescription": "ローカルプレビュー · 5分の距離",
+      "directions": "経路",
+      "start": "開始",
+      "share": "共有",
+      "save": "保存",
+      "saved": "保存済み",
+      "more": "その他のアクション",
+      "details": "詳細",
+      "detailsHint": "詳細をスクロールして最後のアクションまで進んでください。",
+      "finalAction": "探索を終了",
+      "dismissible": "スワイプや外側のタップで閉じることを許可",
+      "actionCount": "実行したアクション：{{count}}"
     },
     "googleMap": {
       "mapType": "地図の種類",
@@ -939,11 +1021,24 @@
       "import": "プロジェクトを読み込む",
       "learnMore": "詳しく見る"
     },
+    "overlays": {
+      "open": "開く",
+      "profile": "プロフィール",
+      "billing": "請求",
+      "keyboardShortcuts": "キーボードショートカット",
+      "team": "チーム",
+      "inviteUsers": "ユーザーを招待",
+      "message": "メッセージ",
+      "more": "その他…",
+      "newTeam": "新しいチーム",
+      "support": "サポート"
+    },
     "badges": {
       "default": "バッジ",
       "secondary": "セカンダリ",
       "destructive": "危険",
-      "outline": "輪郭"
+      "outline": "輪郭",
+      "verified": "認証済み"
     },
     "forms": {
       "examples": "フォームの例",
@@ -998,6 +1093,12 @@
         "disabled": "この欄は編集できません。",
         "readOnly": "この情報は選択・コピーできます。"
       }
+    },
+    "toast": {
+      "success": "変更を保存しました。",
+      "warning": "オフラインで作業しています。",
+      "info": "新しいバージョンが利用できます。",
+      "error": "変更を保存できませんでした。もう一度お試しください。"
     },
     "tables": {
       "title": "支払い",
@@ -1132,6 +1233,8 @@
     "pullToRefresh": "下に引いて操作回数を更新してください。",
     "notFound": "このコンポーネントが見つかりません。",
     "names": {
+      "timeline": "タイムライン",
+      "charts": "グラフ",
       "button": "ボタン",
       "checkbox": "チェックボックス",
       "chip": "チップ",
@@ -1152,6 +1255,7 @@
       "page": "ページ",
       "list": "リスト",
       "list-item": "リスト項目",
+      "swipeable-list-item": "スワイプできるリスト項目",
       "table": "テーブル",
       "collapsible": "開閉領域",
       "refreshable-scroll-view": "プル更新",
@@ -1162,17 +1266,116 @@
       "google-map": "Googleマップ",
       "floating-action": "フローティングアクション",
       "navigation": "ナビゲーションバー",
+      "dropdown-menu": "ドロップダウンメニュー",
       "popover": "ポップオーバー",
       "bottom-sheet": "ボトムシート",
       "alert": "アラート",
+      "toast": "トースト",
       "loading": "読み込み",
       "empty-state": "空の状態",
       "skeleton": "スケルトン",
       "appearance": "外観",
       "auth": "認証フレーム",
+      "login": "ログイン",
+      "register": "新規登録",
       "launch-screen": "起動画面",
+      "onboarding": "アプリツアー",
       "otp-bottom-sheet": "確認シート",
       "verification-code-face": "確認コードのキャラクター"
+    }
+  },
+  "charts": {
+    "showValues": "グラフ内に値を表示",
+    "open": "始値",
+    "close": "終値",
+    "low": "安値",
+    "high": "高値",
+    "positive": "上昇",
+    "negative": "下落",
+    "neutral": "変化なし",
+    "title": "グラフギャラリー",
+    "intro": "15種類のグラフを確認できます。サンプルデータとスタイルを変更して、結果を比較しましょう。",
+    "sampleData": "サンプルデータ",
+    "customize": "グラフをカスタマイズ",
+    "dataControls": "データの変数",
+    "styleControls": "外観",
+    "seriesControls": "系列とレイアウト",
+    "pointCount": "サンプル数",
+    "baseline": "基準値",
+    "variation": "変動幅",
+    "regenerate": "新しいデータを生成",
+    "reset": "すべてリセット",
+    "palette": "カラーパレット",
+    "palettes": {
+      "theme": "テーマ",
+      "ocean": "海",
+      "sunset": "夕焼け"
+    },
+    "curve": "線の形状",
+    "curves": {
+      "linear": "直線",
+      "natural": "滑らか",
+      "stepAfter": "階段状"
+    },
+    "strokeWidth": "線の太さ",
+    "opacity": "塗りの不透明度",
+    "barWidth": "棒の幅",
+    "rounded": "角丸の棒",
+    "innerRadius": "ドーナツの穴",
+    "showGrid": "グリッドを表示",
+    "showAxes": "軸を表示",
+    "showPoints": "データ点を表示",
+    "animated": "変更をアニメーション表示",
+    "animationsHint": "アニメーションは動きの設定に従い、この画面が非アクティブになると一時停止します。",
+    "pointCountValue": "{{count}}件のサンプル",
+    "percent": "{{value}}%",
+    "points": "{{value}} pt",
+    "series": {
+      "primary": "第1系列",
+      "secondary": "第2系列",
+      "tertiary": "第3系列"
+    },
+    "summary": "最新 {{latest}} · 最小 {{min}} · 最大 {{max}}",
+    "accessibility": "{{chart}}。サンプル数{{count}}件。最新値{{latest}}。最小値{{min}}。最大値{{max}}。",
+    "dataPreview": "サンプルの値を表示",
+    "sample": "サンプル",
+    "value": "値",
+    "secondaryValue": "第2系列",
+    "tertiaryValue": "第3系列",
+    "empty": "グラフのサンプルがありません",
+    "kinds": {
+      "line": "折れ線",
+      "multi-line": "複数の折れ線",
+      "area": "面",
+      "stacked-area": "積み上げ面",
+      "range-area": "範囲面",
+      "bar": "棒",
+      "grouped-bar": "集合棒",
+      "stacked-bar": "積み上げ棒",
+      "horizontal-bar": "横棒",
+      "horizontal-grouped-bar": "集合横棒",
+      "horizontal-stacked-bar": "積み上げ横棒",
+      "scatter": "散布図",
+      "candlestick": "ローソク足",
+      "pie": "円",
+      "donut": "ドーナツ"
+    },
+    "descriptions": {
+      "line": "サンプル間の変化を確認できます。",
+      "multi-line": "同じ尺度で3つの系列を比較できます。",
+      "area": "系列の下の領域を塗りつぶして表示します。",
+      "stacked-area": "3つの系列が合計に占める割合を確認できます。",
+      "range-area": "各サンプルの最小値から最大値までの帯を表示します。",
+      "bar": "個々のサンプル値を比較できます。",
+      "grouped-bar": "系列を並べて比較できます。",
+      "stacked-bar": "合計とその内訳を比較できます。",
+      "horizontal-bar": "横方向の尺度でサンプル値を確認できます。",
+      "horizontal-grouped-bar": "3つの系列を横向きのグループで比較できます。",
+      "horizontal-stacked-bar": "系列別に分けた合計を横方向に表示します。",
+      "scatter": "個々の観測値を比較できます。",
+      "candlestick": "始値、高値、安値、終値を確認できます。",
+      "pie": "全体に対する各サンプルの割合を比較できます。",
+      "donut": "中央の穴を調整しながら割合を比較できます。"
     }
   }
 }

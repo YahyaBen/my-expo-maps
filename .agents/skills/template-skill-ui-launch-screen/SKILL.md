@@ -13,11 +13,11 @@ Source: [launch-screen/](../../../src/components/ui/launch-screen/).
   The root passes the configured brand's `presentation.launch`.
 - Minimal renders native loading without artwork, hold or slide; completion
   requires layout, foreground activity and `exiting`.
-- Branded uses `presentation.launchTitle` (falling back to the brand name) for
-  visible and accessible text, configured artwork/fonts, a cancellable two-second
-  foreground hold from its first native layout, overlapping page preparation,
-  followed by a two-second upward slide once the page is ready. Backgrounding pauses the hold
-  and cancels at the current offset; resume continues. Guard duplicate completion.
+- Branded centers the configured artwork and keeps the app name in its accessible
+  loading label. The cancellable two-second foreground hold starts after layout
+  and artwork readiness, overlapping page preparation. The two-second upward
+  slide starts once the page is ready. Backgrounding pauses the hold and cancels
+  the slide at the current offset; resume continues. Guard duplicate completion.
 - Reduced motion retains the branded hold, freezes artwork and skips the slide.
   Enabling it during exit completes after the hold. Pause Lottie when inactive.
 - Keep artwork in `RNHostView` and text in native content. Preserve bundled
@@ -30,14 +30,16 @@ Source: [launch-screen/](../../../src/components/ui/launch-screen/).
 
 Startup state belongs to the root; this component owns presentation.
 
-- Restore preferences/language/header concurrently with fonts. The template root
-  has no auth restoration; session/recovery readiness belongs to a future auth flow.
+- Restore appearance, language, motion and device preferences concurrently with
+  fonts. The template root has no auth restoration; the existing `(auth)` route
+  group owns session restoration and recovery readiness.
   Mount the overlay after appearance and font readiness/fallback.
-- `onReady` follows overlay native layout so the root can hide the native splash.
+- `onReady` follows overlay native layout and, for Lottie, a load, failure or
+  bounded timeout. The root can then hide the native splash.
   Set `exiting` only after a usable page or recovery frame lays out underneath.
 - Successful `app-ready` requires resolved fonts/fallback, hydrated preferences
   and language, initial usable page layout and overlay exit.
-- Preserve branded `app-brand-screen`, `app-brand-artwork`, `app-brand-name`
+- Preserve branded `app-brand-screen`, `app-brand-artwork`, `app-brand-version`
   and minimal `app-launch-minimal` selectors.
 
 Verify the configured brand, cold start, font fallback, background

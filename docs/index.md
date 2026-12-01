@@ -8,6 +8,7 @@ Maintained guides are listed below. Component contracts belong to independent sk
 ## Development and architecture
 
 - [Development](development.md)
+- [Project agents](codex-agents.md)
 - [Application architecture](architecture.md)
 - [Documentation ownership](documentation.md)
 - [Task and component skills](skills.md)
@@ -17,7 +18,7 @@ Maintained guides are listed below. Component contracts belong to independent sk
 ## Implementation and appearance
 
 - [API services](api-services.md)
-- [Optional authentication kit](auth-forms.md)
+- [Authentication setup](auth-forms.md)
 - [Localization](localization.md)
 - [Live LTR / RTL](layout-direction.md)
 - [Safe-area handling](safe-area-handling.md)
@@ -26,5 +27,6 @@ Maintained guides are listed below. Component contracts belong to independent sk
 ## Builds and engineering
 
 - [EAS development builds](eas-development-builds.md)
+- [Local Android release build](local-android-build.md)
 - [App updates](app-updates.md)
 - [Native performance](performance.md)

@@ -26,6 +26,10 @@ owns presentation on iOS and Android; callers own photo data and translated text
   once when the X, Android Back, downward drag or accessibility dismissal is accepted.
   These are action callbacks, never render/effect notifications.
 
+- Optional `showLabels` defaults to `true`. Set it to `false` for photo-only
+  thumbnails; native tile buttons retain `item.label` as their accessible name.
+  Changing it resets measured selection because the tile height changes.
+
 - Optional `viewportHeight` must be positive and finite. It bounds and virtualizes
   rows for a larger dataset; the grid owns vertical scrolling in this mode. Put
   it outside another vertical scroll container. Omit it for a small eager inline
@@ -50,8 +54,8 @@ owns presentation on iOS and Android; callers own photo data and translated text
 - Keep helpers within the family. The component has no Picsum fixture, screen
   heading, app navigation, translations or preference persistence.
 
-Use a consuming native screen for manual verification. Exercise custom
-data/labels/width, callbacks, replacement while expanded, empty
+Use the [photo examples](../../../src/features/template/photo-examples.tsx) as a
+starting point. Exercise custom data/labels/width, callbacks, replacement while expanded, empty
 and one-item data, a partial three-column row, full-screen expansion from a narrow
 grid and bounded 200/1,000-item data. Verify the safe-area X before image display,
 native edge taps,

@@ -1,58 +1,20 @@
 {
-  "map": {
-    "title": "Map",
-    "accessibilityLabel": "Google Maps. Drag to move and pinch to zoom.",
-    "mode": "Map mode",
-    "standard": "Street",
-    "satellite": "Satellite",
-    "centerLocation": "Center on my location",
-    "locationDisabled": "Location is disabled in this app. Enable it in Settings to center the map.",
-    "unavailable": "Map unavailable",
-    "unavailableHint": "Install a build with Google Maps enabled to display the map.",
-    "filters": {
-      "open": "Find a station",
-      "title": "Your search",
-      "fuel": "Fuel *",
-      "district": "District",
-      "municipality": "Municipality",
-      "stationType": "Station type",
-      "brand": "Brand",
-      "all": "All",
-      "useLocation": "Use my location",
-      "maxPrice": "Maximum price (€/L)",
-      "pricePlaceholder": "No limit",
-      "adblue": "Only stations with AdBlue",
-      "discounts": "Apply my discounts",
-      "discountAmount": "My discount (cents/L)",
-      "search": "Search",
-      "reset": "Reset filters",
-      "summary_one": "{{fuel}} · {{count}} filter applied",
-      "summary_other": "{{fuel}} · {{count}} filters applied",
-      "fuels": {
-        "diesel": "Diesel",
-        "e10": "SP95-E10",
-        "sp98": "SP98",
-        "e85": "E85 ethanol",
-        "lpg": "LPG",
-        "offRoadDiesel": "Agricultural diesel (dyed)"
-      },
-      "districts": {
-        "paris": "Paris (75)",
-        "rhone": "Rhône (69)",
-        "bouchesDuRhone": "Bouches-du-Rhône (13)"
-      },
-      "municipalities": {
-        "paris": "Paris",
-        "lyon": "Lyon",
-        "villeurbanne": "Villeurbanne",
-        "marseille": "Marseille",
-        "aixEnProvence": "Aix-en-Provence"
-      },
-      "stationTypes": {
-        "supermarket": "Supermarket",
-        "motorway": "Motorway",
-        "independent": "Independent"
-      }
+  "onboarding": {
+    "step": "Step {{current}} of {{total}}",
+    "skip": "Skip",
+    "next": "Continue",
+    "start": "Get started",
+    "discover": {
+      "title": "Find your starting point",
+      "description": "Explore native screens and patterns you can use in your next iOS or Android app."
+    },
+    "appearance": {
+      "title": "Make it yours",
+      "description": "Try different themes, switch between light and dark, and choose your language in Settings."
+    },
+    "components": {
+      "title": "Start building",
+      "description": "Browse working examples of buttons, forms, lists, and more in Components."
     }
   },
   "discover": {
@@ -307,20 +269,33 @@
     "confirmRequired": "Confirm your password.",
     "passwordMismatch": "Passwords do not match.",
     "recoveryCodeInvalid": "Enter the 6-digit recovery code.",
-    "emailPlaceholder": "you@example.com"
+    "emailPlaceholder": "you@example.com",
+    "signInUnavailable": "This sign-in option is currently unavailable. Please try again later.",
+    "exploreComponents": "Explore components",
+    "resendAvailableAt": "You can request another code at {{time}}.",
+    "restoringSession": "Getting your account ready.",
+    "demoHomeTitle": "Home",
+    "greeting": "Hello, {{name}}.",
+    "demoCardTitle": "Make this space yours",
+    "demoDescription": "This is a sample home page. Your future dashboard and account features will appear here.",
+    "signOut": "Sign out"
   },
   "settings": {
     "tab": "Settings",
     "title": "App Settings",
     "appearance": "Appearance",
+    "themeTransition": "Theme transition",
+    "transitions": {
+      "circular": "Circular",
+      "xbox": "Xbox intro"
+    },
     "appIcon": "App icon",
-    "appIconRed": "Red",
     "appIconHint": "Swipe to choose an icon, then tap Apply.",
     "appIconApply": "Apply",
     "appIconCurrent": "This is your current icon.",
     "appIconUnavailable": "App icon changes are unavailable right now.",
     "appIconFailed": "The app icon couldn’t be changed. Try again.",
-    "appIconPending": "The previous change is still pending. Tap Apply to try again.",
+    "appIconPending": "The icon will change when you leave the app.",
     "socialNotifications": "Social notifications",
     "chat": "Chat",
     "chatDescription": "Direct messages, group messages and group invitations.",
@@ -368,6 +343,7 @@
       "location": "Use location",
       "haptics": "Haptic feedback",
       "notificationsHint": "Use device settings to turn off notifications or revoke system access.",
+      "notificationsReminder": "Enable notifications for this app in your device settings.",
       "requestFailed": "Unable to update permission. Check device settings and try again.",
       "settingsFailed": "Unable to open device settings. Open them manually to change permissions.",
       "saveFailed": "Device preferences could not be restored or saved. Changes may not survive an app restart.",
@@ -898,6 +874,14 @@
     "noComponents": "No components found."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Item {{number}}",
+      "archive": "Archive",
+      "delete": "Delete",
+      "archived": "Item archived.",
+      "deleted": "Item deleted.",
+      "reset": "Reset list"
+    },
     "browseCategories": "Explore native UI components and app flows. Choose a category to learn what each component does and try its examples.",
     "categoryCount": "Components: {{count}}",
     "categoryDescriptions": {
@@ -910,6 +894,8 @@
       "flows": "Appearance controls, authentication layouts, launch screens and code verification support common app flows."
     },
     "descriptions": {
+      "timeline": "Show events in order on a vertical timeline.",
+      "charts": "Explore chart types with live data and styling controls.",
       "button": "Buttons trigger actions. Compare Google account buttons, semantic colors, visual variants and sizes.",
       "checkbox": "A checkbox selects or clears an independent choice. Toggle this example to try both states.",
       "chip": "Chips present compact choices and actions. Try filters, single selection, removable tags and suggestions.",
@@ -930,6 +916,7 @@
       "page": "A page gives screen content a consistent frame, header and spacing. Explore this title, text and placeholder layout.",
       "list": "A list presents rows in a native scrolling container. Browse the sample components and tap a row to open one.",
       "list-item": "A list item combines a title, supporting text and an icon in one tappable row. Tap it to update the counter.",
+      "swipeable-list-item": "Swipe a row, then tap its action to archive or delete the item.",
       "table": "Tables compare structured data across rows and columns. Search, select, sort and update sample payments or open their details.",
       "collapsible": "A disclosure reveals or hides related content. Expand this example to edit a field, then close and reopen it.",
       "refreshable-scroll-view": "Pull to refresh lets people request fresh content. Pull down in this example to update the action count.",
@@ -937,20 +924,59 @@
       "stacked-carousel": "A stacked carousel presents photos as overlapping cards. Swipe through the sample images to explore the stack.",
       "story-list": "A story list presents a horizontal collection of photo cards. Swipe through this sample collection.",
       "ios-home-grid": "A photo grid offers a compact overview of images. Tap a photo to expand it, then dismiss the expanded view.",
-      "google-map": "Explore a native Google map. Pan, zoom, tap the sample marker and compare standard and satellite views.",
+      "google-map": "Open Casablanca in Google Maps.",
       "floating-action": "A floating action keeps a key task easy to reach. Tap this example to update the counter.",
       "navigation": "A tab bar switches between main destinations and keeps a central action available. Try the tabs and raised button.",
+      "dropdown-menu": "Open the menu to choose an action or expand the invitation options.",
       "popover": "A popover shows related content beside its trigger. Open this example, then close it to return to the page.",
-      "bottom-sheet": "A bottom sheet presents a focused task above the current screen. Open the sample sheet and try dismissing it.",
+      "bottom-sheet": "Bottom sheets show focused content above the current screen. Try a banner, custom header actions, horizontal chips and scrolling.",
       "alert": "An alert draws attention to an important message. Tap the button to display an informational alert.",
+      "toast": "Tap a button to show a brief message.",
       "loading": "Loading indicators show that work is in progress. Compare an activity indicator with progress controlled by a slider.",
       "empty-state": "An empty state explains missing content and offers a next step. Try the sample create, import and learn more actions.",
       "skeleton": "Skeletons reserve space while content loads. These static placeholders represent an image and two lines of text.",
       "appearance": "Appearance controls choose light, dark or system mode. Change the selection to update the app's saved appearance.",
       "auth": "An authentication frame organizes account screens with a title and keyboard-aware content. Try the sample name form.",
+      "login": "A login page with Google and email/password sign-in.",
+      "register": "A registration page with Google and an email/password form.",
       "launch-screen": "A launch screen introduces the app while it becomes ready. Tap to preview the branded exit animation.",
+      "onboarding": "Preview a three-step introduction to the app.",
       "otp-bottom-sheet": "A verification sheet collects a six-digit code. Open it and enter 123456 to try local verification.",
       "verification-code-face": "Code entry pairs six digits with an animated character. Enter 123456 for success or another code for an error."
+    },
+    "timeline": {
+      "placed": "Order placed",
+      "shipped": "Order shipped",
+      "shippedDescription": "The package is on its way to your address.",
+      "delivered": "Delivered"
+    },
+    "sheets": {
+      "basic": "Basic sheet",
+      "promo": "Banner sheet",
+      "place": "Actions and chips",
+      "hint": "Try banners, close and overflow actions, horizontal chips and scrolling. Changes stay in this preview.",
+      "promoTitle": "Unlock more ways to express yourself",
+      "promoDescription": "A banner, a few benefits and one clear action.",
+      "promoAction": "Try the offer",
+      "benefitProfile": "Make it yours",
+      "benefitProfileHint": "Give your profile a personal touch.",
+      "benefitEmoji": "More ways to react",
+      "benefitEmojiHint": "Bring more personality to every conversation.",
+      "benefitUpload": "Room for more",
+      "benefitUploadHint": "Share your favorite files and moments.",
+      "placeTitle": "The neighborhood spot",
+      "placeDescription": "Local preview · 5 minutes away",
+      "directions": "Directions",
+      "start": "Start",
+      "share": "Share",
+      "save": "Save",
+      "saved": "Saved",
+      "more": "More actions",
+      "details": "Details",
+      "detailsHint": "Scroll through the details to reach the last action.",
+      "finalAction": "Done exploring",
+      "dismissible": "Allow swipe and outside dismissal",
+      "actionCount": "Actions taken: {{count}}"
     },
     "googleMap": {
       "mapType": "Map type",
@@ -988,11 +1014,24 @@
       "import": "Import Project",
       "learnMore": "Learn More"
     },
+    "overlays": {
+      "open": "Open",
+      "profile": "Profile",
+      "billing": "Billing",
+      "keyboardShortcuts": "Keyboard shortcuts",
+      "team": "Team",
+      "inviteUsers": "Invite users",
+      "message": "Message",
+      "more": "More…",
+      "newTeam": "New team",
+      "support": "Support"
+    },
     "badges": {
       "default": "Badge",
       "secondary": "Secondary",
       "destructive": "Destructive",
-      "outline": "Outline"
+      "outline": "Outline",
+      "verified": "Verified"
     },
     "forms": {
       "examples": "Form examples",
@@ -1043,6 +1082,12 @@
         "disabled": "Editing is unavailable for this field.",
         "readOnly": "You can select and copy this reference."
       }
+    },
+    "toast": {
+      "success": "Your changes have been saved.",
+      "warning": "You’re working offline.",
+      "info": "A new version is available.",
+      "error": "Your changes couldn’t be saved. Try again."
     },
     "tables": {
       "title": "Payments",
@@ -1177,6 +1222,8 @@
     "pullToRefresh": "Pull down to refresh the action count.",
     "notFound": "This component could not be found.",
     "names": {
+      "timeline": "Timeline",
+      "charts": "Charts",
       "button": "Button",
       "checkbox": "Checkbox",
       "chip": "Chip",
@@ -1197,6 +1244,7 @@
       "page": "Page",
       "list": "List",
       "list-item": "List item",
+      "swipeable-list-item": "Swipeable list item",
       "table": "Table",
       "collapsible": "Collapsible",
       "refreshable-scroll-view": "Pull to refresh",
@@ -1207,17 +1255,116 @@
       "google-map": "Google Maps",
       "floating-action": "Floating action",
       "navigation": "Navigation bar",
+      "dropdown-menu": "Dropdown menu",
       "popover": "Popover",
       "bottom-sheet": "Bottom sheet",
       "alert": "Alert",
+      "toast": "Toast",
       "loading": "Loading",
       "empty-state": "Empty state",
       "skeleton": "Skeleton",
       "appearance": "Appearance",
       "auth": "Authentication frame",
+      "login": "Login",
+      "register": "Register",
       "launch-screen": "Launch screen",
+      "onboarding": "Onboarding",
       "otp-bottom-sheet": "Verification sheet",
       "verification-code-face": "Verification code face"
+    }
+  },
+  "charts": {
+    "showValues": "Show values inside charts",
+    "open": "Open",
+    "close": "Close",
+    "low": "Low",
+    "high": "High",
+    "positive": "Rising",
+    "negative": "Falling",
+    "neutral": "Unchanged",
+    "title": "Chart gallery",
+    "intro": "Explore 15 chart variations. Change the sample data and styling to compare the results.",
+    "sampleData": "Sample data",
+    "customize": "Customize charts",
+    "dataControls": "Data variables",
+    "styleControls": "Appearance",
+    "seriesControls": "Series and layout",
+    "pointCount": "Samples",
+    "baseline": "Baseline",
+    "variation": "Variation",
+    "regenerate": "Generate new data",
+    "reset": "Reset all",
+    "palette": "Color palette",
+    "palettes": {
+      "theme": "Theme",
+      "ocean": "Ocean",
+      "sunset": "Sunset"
+    },
+    "curve": "Line curve",
+    "curves": {
+      "linear": "Straight",
+      "natural": "Smooth",
+      "stepAfter": "Stepped"
+    },
+    "strokeWidth": "Stroke width",
+    "opacity": "Fill opacity",
+    "barWidth": "Bar width",
+    "rounded": "Rounded bars",
+    "innerRadius": "Donut hole",
+    "showGrid": "Show grid",
+    "showAxes": "Show axes",
+    "showPoints": "Show points",
+    "animated": "Animate changes",
+    "animationsHint": "Animations follow your motion preference and pause when this screen is inactive.",
+    "pointCountValue": "{{count}} samples",
+    "percent": "{{value}}%",
+    "points": "{{value}} pt",
+    "series": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "tertiary": "Tertiary"
+    },
+    "summary": "Latest {{latest}} · Low {{min}} · High {{max}}",
+    "accessibility": "{{chart}}. {{count}} samples. Latest {{latest}}. Minimum {{min}}. Maximum {{max}}.",
+    "dataPreview": "View sample values",
+    "sample": "Sample",
+    "value": "Value",
+    "secondaryValue": "Secondary",
+    "tertiaryValue": "Tertiary",
+    "empty": "No chart samples",
+    "kinds": {
+      "line": "Line",
+      "multi-line": "Multiple lines",
+      "area": "Area",
+      "stacked-area": "Stacked area",
+      "range-area": "Range area",
+      "bar": "Bar",
+      "grouped-bar": "Grouped bars",
+      "stacked-bar": "Stacked bars",
+      "horizontal-bar": "Horizontal bars",
+      "horizontal-grouped-bar": "Horizontal grouped bars",
+      "horizontal-stacked-bar": "Horizontal stacked bars",
+      "scatter": "Scatter",
+      "candlestick": "Candlestick",
+      "pie": "Pie",
+      "donut": "Donut"
+    },
+    "descriptions": {
+      "line": "Follow changes across samples.",
+      "multi-line": "Compare three series on the same scale.",
+      "area": "Fill the space beneath a series.",
+      "stacked-area": "See how three series contribute to a total.",
+      "range-area": "Show the low-to-high band around each sample.",
+      "bar": "Compare individual sample values.",
+      "grouped-bar": "Compare series side by side.",
+      "stacked-bar": "Compare totals and their composition.",
+      "horizontal-bar": "Read sample values along a horizontal scale.",
+      "horizontal-grouped-bar": "Compare three series in horizontal groups.",
+      "horizontal-stacked-bar": "Show horizontal totals split into series.",
+      "scatter": "Compare individual observations.",
+      "candlestick": "Inspect open, high, low and close values.",
+      "pie": "Compare each sample as part of the whole.",
+      "donut": "Compare shares with a configurable center."
     }
   }
 }
